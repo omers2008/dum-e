@@ -24,17 +24,18 @@ the Arduino UNO shape), and its male pin headers plug into the KS5016's UNO head
 | `table-remote.kicad_pro` / `.kicad_sch` | The KiCad project (generated, open it in KiCad) |
 | `table_remote.kicad_sym` | Project symbols: KS5016 ESP32 board and the Gen2 tag |
 | `gen_pcb.py` | Writes `table-remote.kicad_pcb` (parts placed from `layout.py`, nets from the netlist), `table_remote.pretty` and `fp-lib-table` |
-| `check_pcb.py` | DRC with schematic parity, every drill hit against `layout.py`, every pad's net and pin position, then the 1:1 print `exports/table-remote-pcb-1to1.pdf` |
+| `route_pcb.py` | Routes every track (grid A* on both layers, standard library only) and has KiCad pour the bottom-layer ground fill |
+| `check_pcb.py` | DRC with schematic parity (all connections routed), every drill hit against `layout.py` and the vias, every pad's net and pin position, then the 1:1 print `exports/table-remote-pcb-1to1.pdf` |
 | `exports/` | Schematic as PDF, PNG and SVG; KiCad netlist, ERC and DRC reports, drill file, 1:1 board print |
 
 Rebuild after changing `design.py` or `layout.py` (in this order: the board links to the
 schematic's symbol ids, which change on every schematic rebuild). Close KiCad first.
 
 ```bash
-uv run --python 3.12 gen_schematic.py && uv run --python 3.12 check_netlist.py && uv run --python 3.12 gen_pcb.py && uv run --python 3.12 check_pcb.py
+uv run --python 3.12 gen_schematic.py && uv run --python 3.12 check_netlist.py && uv run --python 3.12 gen_pcb.py && uv run --python 3.12 route_pcb.py && uv run --python 3.12 check_pcb.py
 ```
 
-The board is placed but not routed: rebuilding it overwrites any tracks drawn in KiCad. `gen_schematic.py` also rewrites
+Tracks come from `route_pcb.py`: rebuilding overwrites any track drawn by hand in KiCad. `gen_schematic.py` also rewrites
 `table-remote.kicad_pro`, so design rules set in KiCad are lost on a schematic rebuild.
 
 ## Parts and what gets soldered
@@ -155,7 +156,7 @@ Open questions before routing:
 
 Before ordering: print the finished layout at 100% scale on paper and lay the real parts on it.
 
-## Board v1 (`gen_pcb.py`, placed, not routed)
+## Board v1 (`gen_pcb.py` placed, `route_pcb.py` routed)
 
 Every part sits where `layout.py` puts it; `check_pcb.py` proves it from KiCad's own drill file
 (72 holes and pins) and pad list (38 nets, 47 pin positions). The KS5016 header is a project
@@ -173,7 +174,19 @@ Open before ordering:
 
 - [x] **KS hole by pin 32 (SCL):** dropped 2026-12-07. The KS5016's female header ends 2.29 mm
   from its centre, so a standard M3 standoff does not fit, and the head touched pad 32.
-- [ ] Route the tracks.
+- [x] **Route the tracks:** done 2026-12-07 by `route_pcb.py`, DRC clean with 0 unconnected.
+  Colour view of both layers: `exports/table-remote-routed.pdf`.
+
+Routing rules (`route_pcb.py`, all stricter than KiCad's defaults):
+
+- Signal tracks 0.3 mm, `+3V3` and `GND` 0.5 mm; vias 0.8 mm with a 0.4 mm drill.
+- 0.3 mm between copper of different nets, 0.6 mm to the board edge.
+- No copper in the rule areas `gen_pcb.py` draws: the tag antenna and 8 mm around it, the ESP32
+  antenna below the shield, under every screw head, standoff and spacer, and on top copper under
+  the tag body (its unused castellations sit there).
+- Tag pad 16 (3V3) is boxed in by the antenna area, the board edge and the tag body, so it gets
+  a fixed short stub to a tented via under the tag, then continues on the bottom layer.
+- Tracks prefer the top layer, so the ground fill on the bottom stays mostly whole.
 
 ## Must check before the board layout
 

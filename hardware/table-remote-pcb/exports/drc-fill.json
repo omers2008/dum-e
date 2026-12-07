@@ -1,0 +1,188 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-07T21:20:31",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "table-remote.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 100.5
+                    },
+                    "uuid": "03c29cba-eadc-4efd-9d56-32b232708550"
+                },
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "e7e44d5f-eb16-458f-97b3-e2634d7c5693"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 127.5
+                    },
+                    "uuid": "8f005255-9f64-4dc0-b57e-bab2946f8abf"
+                },
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "e7e44d5f-eb16-458f-97b3-e2634d7c5693"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 100.5
+                    },
+                    "uuid": "03c29cba-eadc-4efd-9d56-32b232708550"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 127.5
+                    },
+                    "uuid": "8f005255-9f64-4dc0-b57e-bab2946f8abf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 89.82,
+                        "y": 99.55
+                    },
+                    "uuid": "b844e582-abb6-4254-8f59-41283036c000"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 193.5,
+                        "y": 91.0
+                    },
+                    "uuid": "b96e63a9-240a-4245-88e2-c6d62a7daff4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 96.86
+                    },
+                    "uuid": "e2bc14f6-43b9-4e88-bbdb-4409387d32bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "e7e44d5f-eb16-458f-97b3-e2634d7c5693"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 97.0
+                    },
+                    "uuid": "f14bcfff-d829-4400-9640-4621056deca1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

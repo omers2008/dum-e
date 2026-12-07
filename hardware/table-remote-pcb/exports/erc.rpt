@@ -1,15 +1,117 @@
-ERC report (2026-12-07T20:04:44, Encoding UTF8)
+ERC report (2026-12-07T21:06:30, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
-[footprint_link_issues]: The current configuration does not include the footprint library 'table_remote'
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(45.72 mm, 68.58 mm): Symbol U1 [KS5016_ESP32_Plus]
-[footprint_link_issues]: The current configuration does not include the footprint library 'table_remote'
+    @(20.32 mm, 30.48 mm): Symbol #PWR19 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
     ; warning
-    @(223.52 mm, 68.58 mm): Symbol U2 [MaUWB_Gen2_Tag]
+    @(30.48 mm, 30.48 mm): Symbol #PWR20 [PWR_FLAG]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(30.48 mm, 76.20 mm): Symbol #PWR01 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(30.48 mm, 81.28 mm): Symbol #PWR02 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(30.48 mm, 83.82 mm): Symbol #PWR03 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(53.34 mm, 30.48 mm): Symbol #PWR21 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(60.96 mm, 106.68 mm): Symbol #PWR04 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(63.50 mm, 30.48 mm): Symbol #PWR22 [PWR_FLAG]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(132.08 mm, 43.18 mm): Symbol #PWR05 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(132.08 mm, 45.72 mm): Symbol #PWR06 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(132.08 mm, 60.96 mm): Symbol #PWR07 [+3V3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Button_Switch_THT'
+    ; warning
+    @(132.08 mm, 119.38 mm): Symbol SW1 [SW_Push]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Switch'
+    ; warning
+    @(132.08 mm, 119.38 mm): Symbol SW1 [SW_Push]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Button_Switch_THT'
+    ; warning
+    @(132.08 mm, 132.08 mm): Symbol SW2 [SW_Push]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Switch'
+    ; warning
+    @(132.08 mm, 132.08 mm): Symbol SW2 [SW_Push]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Button_Switch_THT'
+    ; warning
+    @(132.08 mm, 144.78 mm): Symbol SW3 [SW_Push]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Switch'
+    ; warning
+    @(132.08 mm, 144.78 mm): Symbol SW3 [SW_Push]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Connector_PinSocket_2.54mm'
+    ; warning
+    @(139.70 mm, 50.80 mm): Symbol J1 [Conn_01x08_Socket]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
+    ; warning
+    @(139.70 mm, 50.80 mm): Symbol J1 [Conn_01x08_Socket]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'
+    ; warning
+    @(139.70 mm, 88.90 mm): Symbol J2 [Conn_01x05_Pin]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
+    ; warning
+    @(139.70 mm, 88.90 mm): Symbol J2 [Conn_01x05_Pin]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(139.70 mm, 119.38 mm): Symbol #PWR10 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(139.70 mm, 132.08 mm): Symbol #PWR11 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(139.70 mm, 144.78 mm): Symbol #PWR12 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(147.32 mm, 91.44 mm): Symbol #PWR08 [+3V3]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(147.32 mm, 93.98 mm): Symbol #PWR09 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(210.82 mm, 68.58 mm): Symbol #PWR13 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(213.36 mm, 102.87 mm): Symbol #PWR15 [+3V3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Capacitor_THT'
+    ; warning
+    @(213.36 mm, 109.22 mm): Symbol C1 [C_Polarized]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(213.36 mm, 109.22 mm): Symbol C1 [C_Polarized]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(213.36 mm, 115.57 mm): Symbol #PWR16 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(231.14 mm, 102.87 mm): Symbol #PWR17 [+3V3]
+[footprint_link_issues]: The current configuration does not include the footprint library 'Capacitor_THT'
+    ; warning
+    @(231.14 mm, 109.22 mm): Symbol C2 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(231.14 mm, 109.22 mm): Symbol C2 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(231.14 mm, 115.57 mm): Symbol #PWR18 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(236.22 mm, 68.58 mm): Symbol #PWR14 [+3V3]
 
- ** ERC messages: 2  Errors 0  Warnings 2
+ ** ERC messages: 36  Errors 0  Warnings 36
 
  ** Ignored checks:
     - Global label only appears once in the schematic

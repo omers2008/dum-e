@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/shlomi.schwartz/Documents/personal-projects/dum-e/hardware/table-remote-pcb/table-remote.kicad_sch")
-		(date "2026-12-07T20:04:43")
+		(date "2026-12-07T21:06:30")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "235ae6b4-c091-4db9-9aac-9b927a6d243d")
+			(tstamps "e56604d9-dc84-41a8-b967-be75ada3f949")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dd8b279e-acab-4071-a7a6-25c4ab64b923")
+			(tstamps "71bd2301-a1da-4b8f-a05c-037d6fa62b00")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e1e5c7f1-828d-47c4-8776-edc33258d522")
+			(tstamps "5b644fee-a735-4ccb-a47c-8a0637593902")
 			(units
 				(unit
 					(name "A")
@@ -273,7 +273,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cebfb48c-d28c-49ed-8ca2-5d370d9c1ebe")
+			(tstamps "9c8e4fb3-e622-4135-aaf8-e508da9c4554")
 			(units
 				(unit
 					(name "A")
@@ -332,7 +332,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "937844f8-124b-4ab1-b649-89a372c46980")
+			(tstamps "9c1718b2-7793-4d54-9eb7-09e14449051b")
 			(units
 				(unit
 					(name "A")
@@ -382,7 +382,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "68217fc8-fcb3-48b1-9f5e-a3a520de808f")
+			(tstamps "c310189a-1d20-4e94-b412-47adbf54b8b6")
 			(units
 				(unit
 					(name "A")
@@ -432,7 +432,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e5e18ad1-eb0f-4e39-91ee-55f50266193f")
+			(tstamps "28a58db8-62af-40d4-86a2-45a8c16ab0d5")
 			(units
 				(unit
 					(name "A")
@@ -478,7 +478,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a227437b-ef76-48a7-bfde-4fe55abf300a")
+			(tstamps "45cd43fd-e42f-4564-9cd3-917d42b51a9f")
 			(units
 				(unit
 					(name "A")
@@ -614,7 +614,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "df47602c-90c6-4a34-ae36-e0864e1e7f0d")
+			(tstamps "c1a5f92c-1616-4610-9cb5-7ec19693ff57")
 			(units
 				(unit
 					(name "A")
@@ -1094,57 +1094,57 @@
 				)
 				(pin
 					(num "2")
-					(name "NC")
-					(type "no_connect")
+					(name "GND/TX")
+					(type "passive")
 				)
 				(pin
 					(num "3")
-					(name "CLK")
+					(name "SWCLK")
 					(type "bidirectional")
 				)
 				(pin
 					(num "4")
-					(name "DIO")
+					(name "SWDIO")
 					(type "bidirectional")
 				)
 				(pin
 					(num "5")
-					(name "LED_G")
+					(name "GLED_IO11")
 					(type "bidirectional")
 				)
 				(pin
 					(num "6")
-					(name "LED_R")
+					(name "RLED_IO12")
 					(type "bidirectional")
 				)
 				(pin
 					(num "7")
-					(name "NC")
-					(type "no_connect")
+					(name "TXD_IO13")
+					(type "bidirectional")
 				)
 				(pin
 					(num "8")
-					(name "NC")
-					(type "no_connect")
+					(name "RXD_IO14")
+					(type "bidirectional")
 				)
 				(pin
 					(num "9")
-					(name "NC")
-					(type "no_connect")
+					(name "TDBY_IO10")
+					(type "bidirectional")
 				)
 				(pin
 					(num "10")
-					(name "NC")
-					(type "no_connect")
+					(name "CHG_IO9")
+					(type "bidirectional")
 				)
 				(pin
 					(num "11")
-					(name "TX")
+					(name "IO0_TXD0")
 					(type "bidirectional")
 				)
 				(pin
 					(num "12")
-					(name "RX")
+					(name "IO1_RXD0")
 					(type "bidirectional")
 				)
 				(pin
@@ -1154,35 +1154,23 @@
 				)
 				(pin
 					(num "14")
-					(name "NC")
-					(type "no_connect")
+					(name "ADC")
+					(type "bidirectional")
 				)
 				(pin
 					(num "15")
-					(name "NC")
-					(type "no_connect")
+					(name "3V3/RX")
+					(type "passive")
 				)
 				(pin
 					(num "16")
-					(name "VCC")
+					(name "3V3")
 					(type "passive")
 				)
 			)
 		)
 	)
 	(libraries
-		(library
-			(logical "Connector")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
-		)
-		(library
-			(logical "Device")
-			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
-		)
-		(library
-			(logical "Switch")
-			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
-		)
 		(library
 			(logical "table_remote")
 			(uri "${KIPRJMOD}/table_remote.kicad_sym")
@@ -1230,7 +1218,7 @@
 			(node
 				(ref "U2")
 				(pin "16")
-				(pinfunction "VCC_16")
+				(pinfunction "3V3_16")
 				(pintype "passive")
 			)
 		)
@@ -1684,144 +1672,144 @@
 		)
 		(net
 			(code "32")
-			(name "unconnected-(U2-CLK-Pad3)")
+			(name "unconnected-(U2-3V3{slash}RX-Pad15)")
 			(class "Default")
 			(node
 				(ref "U2")
-				(pin "3")
-				(pinfunction "CLK_3")
-				(pintype "bidirectional+no_connect")
+				(pin "15")
+				(pinfunction "3V3/RX_15")
+				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "33")
-			(name "unconnected-(U2-DIO-Pad4)")
+			(name "unconnected-(U2-ADC-Pad14)")
 			(class "Default")
 			(node
 				(ref "U2")
-				(pin "4")
-				(pinfunction "DIO_4")
+				(pin "14")
+				(pinfunction "ADC_14")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "34")
-			(name "unconnected-(U2-LED_G-Pad5)")
+			(name "unconnected-(U2-CHG_IO9-Pad10)")
 			(class "Default")
 			(node
 				(ref "U2")
-				(pin "5")
-				(pinfunction "LED_G_5")
+				(pin "10")
+				(pinfunction "CHG_IO9_10")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "35")
-			(name "unconnected-(U2-LED_R-Pad6)")
+			(name "unconnected-(U2-GLED_IO11-Pad5)")
 			(class "Default")
 			(node
 				(ref "U2")
-				(pin "6")
-				(pinfunction "LED_R_6")
+				(pin "5")
+				(pinfunction "GLED_IO11_5")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "36")
-			(name "unconnected-(U2-NC-Pad2)")
+			(name "unconnected-(U2-GND{slash}TX-Pad2)")
 			(class "Default")
 			(node
 				(ref "U2")
 				(pin "2")
-				(pinfunction "NC_2")
-				(pintype "no_connect")
+				(pinfunction "GND/TX_2")
+				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "37")
-			(name "unconnected-(U2-NC-Pad7)")
+			(name "unconnected-(U2-IO0_TXD0-Pad11)")
 			(class "Default")
 			(node
 				(ref "U2")
-				(pin "7")
-				(pinfunction "NC_7")
-				(pintype "no_connect")
+				(pin "11")
+				(pinfunction "IO0_TXD0_11")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "38")
-			(name "unconnected-(U2-NC-Pad8)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "8")
-				(pinfunction "NC_8")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "39")
-			(name "unconnected-(U2-NC-Pad9)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "9")
-				(pinfunction "NC_9")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "40")
-			(name "unconnected-(U2-NC-Pad10)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "10")
-				(pinfunction "NC_10")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "41")
-			(name "unconnected-(U2-NC-Pad14)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "14")
-				(pinfunction "NC_14")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "42")
-			(name "unconnected-(U2-NC-Pad15)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "15")
-				(pinfunction "NC_15")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "43")
-			(name "unconnected-(U2-RX-Pad12)")
+			(name "unconnected-(U2-IO1_RXD0-Pad12)")
 			(class "Default")
 			(node
 				(ref "U2")
 				(pin "12")
-				(pinfunction "RX_12")
+				(pinfunction "IO1_RXD0_12")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(U2-RLED_IO12-Pad6)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "RLED_IO12_6")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(U2-RXD_IO14-Pad8)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "RXD_IO14_8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "41")
+			(name "unconnected-(U2-SWCLK-Pad3)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "SWCLK_3")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "42")
+			(name "unconnected-(U2-SWDIO-Pad4)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "SWDIO_4")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "43")
+			(name "unconnected-(U2-TDBY_IO10-Pad9)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "TDBY_IO10_9")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "44")
-			(name "unconnected-(U2-TX-Pad11)")
+			(name "unconnected-(U2-TXD_IO13-Pad7)")
 			(class "Default")
 			(node
 				(ref "U2")
-				(pin "11")
-				(pinfunction "TX_11")
+				(pin "7")
+				(pinfunction "TXD_IO13_7")
 				(pintype "bidirectional+no_connect")
 			)
 		)

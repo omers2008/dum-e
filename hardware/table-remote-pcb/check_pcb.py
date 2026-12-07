@@ -1,10 +1,11 @@
 """Check the generated board, then plot it 1:1 for the paper check.
 
 1. KiCad DRC with schematic parity; findings reviewed by hand are listed in ACCEPTED.
-2. Every drill hit KiCad exports is matched to a hole or pin that layout.py draws (and back).
+2. Every drill hit KiCad exports is matched to a hole or pin that layout.py draws, or to a via
+   route_pcb.py placed (and back). DRC must also find every connection routed.
 3. Every pad's net is compared with design.py, and every numbered pin's position with layout.py,
    so a header turned end for end shows up here and not on the soldered board.
-Run after gen_pcb.py: uv run --python 3.12 check_pcb.py
+Run after route_pcb.py: uv run --python 3.12 check_pcb.py
 """
 
 import json
@@ -29,6 +30,8 @@ DRC_REPORT = EXPORTS / "drc.json"
 DRILL_DIR = EXPORTS / "drill"
 PRINT_PDF = EXPORTS / "table-remote-pcb-1to1.pdf"
 PRINT_LAYERS = "F.Cu,F.SilkS,F.Fab,Edge.Cuts"
+ROUTED_PDF = EXPORTS / "table-remote-routed.pdf"
+ROUTED_LAYERS = "B.Cu,F.Cu,Edge.Cuts,F.Fab"  # colour view: top tracks red over the blue fill
 
 PIN_TOLERANCE = 0.005
 LEG_TOLERANCE = 0.06  # button legs: measured 5.11 mm apart, the footprint's pads 5.0
@@ -57,13 +60,13 @@ def drc_problems() -> list[str]:
     run_kicad("pcb", "drc", "--schematic-parity", "--severity-all", "--format", "json",
               "-o", str(DRC_REPORT), str(gen_pcb.BOARD))
     report = json.loads(DRC_REPORT.read_text(encoding="utf-8"))
-    LOGGER.info("DRC: %d unconnected items (tracks not routed yet)",
-                len(report["unconnected_items"]))
+    unconnected = len(report["unconnected_items"])
+    LOGGER.info("DRC: %d unconnected items", unconnected)
     findings = report["violations"] + report["schematic_parity"]
     setup = [finding for finding in findings if finding["type"] in LIBRARY_SETUP_CHECKS]
     if setup:
         LOGGER.info("DRC: %d library-table findings skipped", len(setup))
-    problems = []
+    problems = [f"DRC: {unconnected} connections not routed"] if unconnected else []
     for finding in (finding for finding in findings if finding not in setup):
         key = (finding["type"], frozenset(item["description"] for item in finding["items"]))
         reason = ACCEPTED.get(key)
@@ -98,6 +101,15 @@ def expected_pads(items: list[layout.Item]) -> dict[tuple[str, str], Point]:
     return pads
 
 
+def board_vias() -> list[tuple[Point, float, str]]:
+    """Vias route_pcb.py wrote, read back from the board file."""
+    board = parse(gen_pcb.BOARD.read_text(encoding="utf-8"))
+    ox, oy = gen_pcb.BOARD_OFFSET
+    points = [[float(str(value)) for value in child(via, "at")[1:3]]
+              for via in children(board, "via")]
+    return [((x - ox, y - oy), PIN_TOLERANCE, "via") for x, y in points]
+
+
 def expected_holes(items: list[layout.Item]) -> list[tuple[Point, float, str]]:
     """(point, tolerance, what) for every hole the board should have."""
     pins = [(item.shape.centre(), PIN_TOLERANCE, item.name) for item in items
@@ -110,7 +122,7 @@ def expected_holes(items: list[layout.Item]) -> list[tuple[Point, float, str]]:
     for name, (cx, cy), pitch in (("C1", layout.C1_CENTRE, gen_pcb.C1_PIN_PITCH),
                                   ("C2", layout.C2_CENTRE, gen_pcb.C2_PIN_PITCH)):
         caps += [((cx + side * pitch / 2, cy), PIN_TOLERANCE, f"{name} pin") for side in (-1, 1)]
-    return pins + legs + holes + caps
+    return pins + legs + holes + caps + board_vias()
 
 
 # ---------------------------------------------------------------- drill file
@@ -198,6 +210,9 @@ def plot_print() -> None:
               "--black-and-white",
               "--layers", PRINT_LAYERS, "-o", str(PRINT_PDF), str(gen_pcb.BOARD))
     LOGGER.info("1:1 print: %s", PRINT_PDF.relative_to(HERE))
+    run_kicad("pcb", "export", "pdf", "--mode-single", "--scale", "0", "--layers",
+              ROUTED_LAYERS, "-o", str(ROUTED_PDF), str(gen_pcb.BOARD))
+    LOGGER.info("routed view: %s", ROUTED_PDF.relative_to(HERE))
 
 
 def main() -> int:

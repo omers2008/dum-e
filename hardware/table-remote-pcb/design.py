@@ -94,23 +94,24 @@ ESP32_NETS: dict[str, str] = {
     "IO27": "TFT_CS",
 }
 
+# Pin names from the tag datasheet's pinout drawing (image3, re-read 2026-12-07).
 TAG_PIN_NAMES: dict[str, str] = {
     "1": "GND",
-    "2": "NC",
-    "3": "CLK",
-    "4": "DIO",
-    "5": "LED_G",
-    "6": "LED_R",
-    "7": "NC",
-    "8": "NC",
-    "9": "NC",
-    "10": "NC",
-    "11": "TX",
-    "12": "RX",
+    "2": "GND/TX",
+    "3": "SWCLK",
+    "4": "SWDIO",
+    "5": "GLED_IO11",
+    "6": "RLED_IO12",
+    "7": "TXD_IO13",
+    "8": "RXD_IO14",
+    "9": "TDBY_IO10",
+    "10": "CHG_IO9",
+    "11": "IO0_TXD0",
+    "12": "IO1_RXD0",
     "13": "~{RST}",
-    "14": "NC",
-    "15": "NC",
-    "16": "VCC",
+    "14": "ADC",
+    "15": "3V3/RX",
+    "16": "3V3",
 }
 
 

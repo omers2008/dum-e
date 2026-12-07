@@ -1,7 +1,7 @@
 """Shield PCB generator: parts placed from layout.py, nets read from the schematic's netlist.
 
 Writes the project footprints (table_remote.pretty), fp-lib-table and table-remote.kicad_pcb,
-then has kicad-cli re-save the board in KiCad's own format. Tracks are not routed here.
+then has kicad-cli re-save the board in KiCad's own format. route_pcb.py adds the tracks.
 Run after gen_schematic.py and check_netlist.py: uv run --python 3.12 gen_pcb.py
 """
 
@@ -50,6 +50,14 @@ COURTYARD_MARGIN = 0.25
 FAB_WIDTH, SILK_WIDTH, EDGE_WIDTH, COURTYARD_WIDTH = 0.1, 0.12, 0.1, 0.05
 KEEPOUT_PAD_GAP = 0.2  # tag keep-out stops this far short of its power pads
 ESP32_ANTENNA_L, ESP32_KEEPOUT_MARGIN = 6.5, 2.0  # WROOM-32 antenna end of the 25.5 mm module
+COPPER_LAYERS = ("F.Cu", "B.Cu")
+HOLE_KEEPOUT_GAP = 0.2  # copper keeps this far outside a screw head, standoff or spacer
+CIRCLE_SIDES = 16  # hole keep-outs are polygons; 16 sides stay within 2 % of the circle
+TAG_VIA_INSET = 1.6  # pad 16 via, from the tag's right edge: 0.5 mm clear of the pad
+GROUND_POUR = ("GND", "B.Cu")  # net and layer of the copper fill route_pcb.py has KiCad pour
+POUR_CLEARANCE, POUR_MIN_WIDTH, POUR_SPOKE_WIDTH = 0.5, 0.25, 0.5
+TAG_VIA_WINDOW = 0.8  # half-size of the tag-body keep-out gap the via and its stub sit in
+TAG_EDGE_GAP = 0.5  # keep-out strip past the tag's castellated edges, beyond the pad overhang
 # Pin names as printed on each module, pin 1 first: the paper check compares them by eye.
 J1_LABELS = ("GND", "VCC", "SCL", "SDA", "RST", "DC", "CS", "BL")
 J2_LABELS = ("Y", "X", "B", "V", "G")
@@ -381,9 +389,19 @@ def outline(notches: list[layout.Rect]) -> list[str]:
     return lines
 
 
-def keepout_zone(name: str, polygon: list[Point]) -> str:
-    points = " ".join(f"(xy {xy(point)})" for point in polygon)
-    return (f'\t(zone (layers "F.Cu" "B.Cu") {new_uuid()} (name "{name}") (hatch edge 0.5) '
+@dataclass(frozen=True)
+class Keepout:
+    """A rule area: no tracks, vias or pour inside the polygon, on the given copper layers."""
+
+    name: str
+    polygon: list[Point]
+    layers: tuple[str, ...] = COPPER_LAYERS
+
+
+def keepout_zone(keepout: Keepout) -> str:
+    points = " ".join(f"(xy {xy(point)})" for point in keepout.polygon)
+    layers = " ".join(f'"{layer}"' for layer in keepout.layers)
+    return (f'\t(zone (layers {layers}) {new_uuid()} (name "{keepout.name}") (hatch edge 0.5) '
             "(connect_pads (clearance 0)) (min_thickness 0.25) "
             "(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) "
             "(copperpour not_allowed) (footprints allowed)) "
@@ -392,22 +410,78 @@ def keepout_zone(name: str, polygon: list[Point]) -> str:
             f"(polygon (pts {points})))")
 
 
+def ground_pour() -> str:
+    """Bottom-layer ground fill over the whole board; KiCad trims it to the edge and keep-outs.
+    route_pcb.py fills it once the tracks are in."""
+    net, layer = GROUND_POUR
+    area = layout.Rect(0.0, 0.0, layout.SHIELD_W, layout.SHIELD_D)
+    points = " ".join(f"(xy {xy(point)})" for point in corners(area))
+    return (f'\t(zone (net "{net}") (layer "{layer}") {new_uuid()} (name "Ground pour") '
+            f"(hatch edge 0.5) (connect_pads (clearance {number(POUR_CLEARANCE)})) "
+            f"(min_thickness {number(POUR_MIN_WIDTH)}) "
+            f"(fill (thermal_gap {number(POUR_CLEARANCE)}) "
+            f"(thermal_bridge_width {number(POUR_SPOKE_WIDTH)})) (polygon (pts {points})))")
+
+
 def corners(rect: layout.Rect) -> list[Point]:
     return [(rect.x0, rect.y0), (rect.x1, rect.y0), (rect.x1, rect.y1), (rect.x0, rect.y1)]
 
 
-def keepouts() -> list[tuple[str, list[Point]]]:
+def tag_power_y() -> float:
+    """Shield y of the tag's power pads (pins 1 and 16)."""
+    return layout.TAG_ORIGIN[1] + layout.TAG_L - layout.TAG_PAD_LAST
+
+
+def tag_power_via() -> Point:
+    """Pad 16 is boxed in (board edge, antenna, pin 15), so it drops to the bottom layer through a
+    tented via just inside the tag body, at the end of a short top-layer stub."""
+    return layout.TAG_ORIGIN[0] + layout.TAG_W - TAG_VIA_INSET, tag_power_y()
+
+
+def circle_polygon(centre: Point, radius: float) -> list[Point]:
+    cx, cy = centre
+    steps = [2 * math.pi * index / CIRCLE_SIDES for index in range(CIRCLE_SIDES)]
+    return [(cx + radius * math.cos(angle), cy + radius * math.sin(angle)) for angle in steps]
+
+
+def tag_antenna_bottom() -> float:
+    """Where the antenna keep-out stops: just short of the power pads."""
+    return tag_power_y() - TAG_PAD_SIZE[1] / 2 - KEEPOUT_PAD_GAP
+
+
+def tag_body_polygon() -> list[Point]:
+    """Top copper under the tag body and along both long edges, where its unused castellations
+    sit, less a window for the pad 16 via and its stub. Pad 1 leaves to the left between this
+    and the antenna area."""
+    x0, y0 = layout.TAG_ORIGIN[0], tag_antenna_bottom()
+    x1, y1 = x0 + layout.TAG_W, layout.TAG_ORIGIN[1] + layout.TAG_L
+    via_x, via_y = tag_power_via()
+    window_x, window_y = via_x - TAG_VIA_WINDOW, via_y + TAG_VIA_WINDOW
+    reach = TAG_PAD_OUTSIDE + TAG_EDGE_GAP
+    return [(x0, y0), (window_x, y0), (window_x, window_y), (x1 + reach, window_y),
+            (x1 + reach, y1), (x0 - reach, y1), (x0 - reach, window_y), (x0, window_y)]
+
+
+def keepouts(items: list[layout.Item]) -> list[Keepout]:
     """No tracks, vias or pour: by the tag antenna (and the 8 mm the floorplan keeps metal away
-    from it), and over the ESP32 module's own antenna 10 mm below the shield."""
-    tag_x, tag_y = layout.TAG_ORIGIN
-    pads_start = tag_y + layout.TAG_L - layout.TAG_PAD_LAST - TAG_PAD_SIZE[1] / 2
-    tag = layout.Rect(tag_x - layout.ANTENNA_CLEARANCE, 0.0, layout.SHIELD_W,
-                      pads_start - KEEPOUT_PAD_GAP)
+    from it), over the ESP32 module's own antenna 10 mm below the shield, under every screw head,
+    standoff and spacer (both sides), and on top copper under the tag body."""
+    antenna = layout.Rect(layout.TAG_ORIGIN[0] - layout.ANTENNA_CLEARANCE, 0.0, layout.SHIELD_W,
+                          tag_antenna_bottom())
     fx0, fy0, fx1, fy1 = layout.ESP32_MODULE_FP
     esp = layout.ks_rect(fx1 - ESP32_ANTENNA_L, fy0, fx1, fy1)
     margin = ESP32_KEEPOUT_MARGIN
     esp_area = layout.Rect(esp.x0 - margin, esp.y0 - margin, esp.x1 + margin, esp.y1 + margin)
-    return [("Tag antenna keep-out", corners(tag)), ("ESP32 antenna keep-out", corners(esp_area))]
+    holes = [Keepout(f"Hardware keep-out {index}",
+                     circle_polygon(item.shape.centre(), HOLE_GROUPS[item.name] + HOLE_KEEPOUT_GAP))
+             for index, item in enumerate(
+                 (item for item in items if item.name in HOLE_GROUPS), start=1)]
+    return [
+        Keepout("Tag antenna keep-out", corners(antenna)),
+        Keepout("ESP32 antenna keep-out", corners(esp_area)),
+        Keepout("Tag body keep-out", tag_body_polygon(), ("F.Cu",)),
+        *holes,
+    ]
 
 
 def fab_label(text: str, at: Point, justify: str) -> str:
@@ -499,7 +573,8 @@ def main() -> None:
                   for p in parts]
     footprints += [board_footprint(p, None, {}) for p, _ in holes]
     notches = [layout.dc_jack_notch(measurements), layout.tag_notch()]
-    drawings = outline(notches) + [keepout_zone(name, poly) for name, poly in keepouts()]
+    drawings = outline(notches) + [keepout_zone(keepout) for keepout in keepouts(items)]
+    drawings.append(ground_pour())
     drawings += pin_labels(items)
     drawings += [fab_outline(item.shape, item.name) for item in items
                  if item.name in FAB_OUTLINES and isinstance(item.shape, layout.Rect)]
