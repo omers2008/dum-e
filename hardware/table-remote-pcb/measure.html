@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מדידות ללוח השלט</title>
+<meta name="claude:search" content="A 3D measuring worksheet for the parts of a small electronics remote: a controller board, a 2 inch screen, a joystick module and a push button. Each part is drawn in 3D with green dimension arrows and a box between the arrows where you type the measured millimetres. Rotate and zoom in to see exactly where to measure; the values are saved. Like a marked-up caliper drawing or an inspection sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm workshop sheet, exact and friendly
+   IDEA: a caliper worksheet: the real part, marked up with arrows and a blank between them
+   PICTURE: the 3D part itself, large, with mint-green dimension arrows like the marked-up photo
+   COLOUR and TYPE: workbench grey, black and blue boards, yellow headers, one mint accent; Rubik + Heebo
+   LAYOUT: part tabs on top, numbered measurement list beside a large 3D stage */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1f3ef,#0e1310);--ink:light-dark(#17201b,#e5ece7);--mut:light-dark(#5a685f,#97a79d);
+--panel:light-dark(#ffffff,#151d18);--line:light-dark(#dce1da,#26312a);--stage:light-dark(#e2e7e0,#121915);
+--acc:light-dark(#0b9a5a,#3de293);--accbg:light-dark(#dcf3e6,#11301f);--chip:light-dark(#ffffff,#0d1410);
+--warn:light-dark(#b3261e,#ff8f86);--known:light-dark(#6b7a71,#7f9087)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;padding:20px max(4vw,16px) 12px}
+h1{font:700 clamp(26px,3.4vw,38px)/1.05 Rubik,Heebo,sans-serif;margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;color:var(--mut);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.prog{display:flex;align-items:center;gap:10px;font-weight:500}
+.bar{width:160px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:500}
+.btn.main{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#06150d)}
+.save{font-size:14px;color:var(--mut)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:4px max(4vw,16px) 14px}
+.tab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:500;display:flex;gap:8px;align-items:center}
+.tab small{font-size:13px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:inherit;opacity:.75}
+.work{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);height:calc(100vh - 150px);min-height:600px;border-top:1px solid var(--line)}
+.panel{overflow:auto;padding:16px max(2vw,14px) 28px;background:var(--panel);border-inline-end:1px solid var(--line)}
+.pinfo h2{font:600 22px/1.2 Rubik,Heebo,sans-serif;margin:0 0 4px}
+.pinfo p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.row{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row.sel{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.rh{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;padding:6px 10px;border:0;background:none;text-align:start}
+.num{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 14px/1 Rubik,sans-serif;background:var(--line);color:var(--ink)}
+.row.done .num{background:var(--acc);color:light-dark(#fff,#06150d)}
+.row.known .num{background:var(--known);color:#fff}
+.nm{flex:1;font-weight:500}
+.val{flex:none;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val.miss{color:var(--warn);font-weight:500;font-size:14px}
+.det{display:none;padding:0 12px 12px 12px;font-size:15px}
+.row.sel .det{display:block}
+.det p{margin:0 0 8px}
+.det .why{color:var(--mut)}
+.det .web{padding:6px 10px;border-radius:8px;background:var(--accbg);font-size:14px}
+.det .web a{color:inherit}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.facts span{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--accbg)}
+.inp{display:flex;align-items:center;gap:8px;font-weight:500}
+.inp input{width:120px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:17px;font-variant-numeric:tabular-nums;direction:ltr;text-align:center}
+.inp input.bad,.chip input.bad{color:var(--warn)}
+.notes{display:grid;gap:6px;margin-top:18px;font-weight:500}
+.notes textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
+.stage{position:relative;background:var(--stage);overflow:hidden;touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chips{position:absolute;inset:0;pointer-events:none}
+.chip{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:var(--chip);border:2px solid var(--acc);box-shadow:0 2px 8px rgb(0 0 0/.18);pointer-events:auto;direction:ltr;will-change:transform}
+.chip .cn{width:28px;height:28px;border:0;border-radius:7px;background:var(--acc);color:light-dark(#fff,#06150d);font:700 13px/1 Rubik,sans-serif}
+.chip input{width:60px;height:28px;border:0;background:transparent;font:600 16px/1 Heebo,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+.chip input::placeholder{color:var(--warn);opacity:1}
+.chip.dim{border-color:var(--line);opacity:.86}
+.chip.dim .cn{background:var(--mut)}
+.chip.known .cn{background:var(--known)}
+.chip.sel{z-index:5;box-shadow:0 0 0 5px var(--accbg),0 4px 14px rgb(0 0 0/.25)}
+.chip.off{display:none}
+.tools{position:absolute;inset-inline-start:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:calc(100% - 24px)}
+.tools .btn{min-height:40px;font-size:15px}
+.tools .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{position:absolute;inset-inline-start:12px;bottom:10px;font-size:13px;color:var(--mut);background:var(--panel);padding:4px 10px;border-radius:8px;max-width:calc(100% - 24px)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);padding:24px;text-align:center}
+.foot{padding:16px max(4vw,16px) 28px;color:var(--mut);font-size:15px}
+.foot b{color:var(--ink)}
+#copyout{display:none;width:calc(100% - 2*max(4vw,16px));margin:0 max(4vw,16px) 12px;min-height:160px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);direction:rtl}
+@media(max-width:820px){
+ .work{grid-template-columns:1fr;height:auto;min-height:0}
+ .stage{order:-1;height:62vh;min-height:380px}
+ .panel{border-inline-end:0;border-top:1px solid var(--line)}
+ .bar{width:110px}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>מה עוד צריך למדוד</h1>
+    <p>בחרו חלק, לחצו על מדידה כדי להתקרב אליה, והקלידו את המספר במילימטרים בתיבה שבין החצים. הכל נשמר לבד.</p>
+  </div>
+  <div class="meta">
+    <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 מתוך 0</span></div>
+    <button class="btn main" id="copy" type="button">העתקת כל המדידות</button>
+    <span class="save" id="save">שומר בדפדפן הזה</span>
+  </div>
+</header>
+<textarea id="copyout" readonly aria-label="המדידות כטקסט"></textarea>
+<nav class="tabs" id="tabs" role="tablist" aria-label="חלקים"></nav>
+<main class="work">
+  <aside class="panel">
+    <div class="pinfo" id="pinfo"></div>
+    <ol class="list" id="list"></ol>
+    <label class="notes">הערות על החלק הזה<textarea id="note" rows="3" placeholder="למשל: הפינים של הג'ויסטיק מכופפים, אפשר להחליף"></textarea></label>
+  </aside>
+  <section class="stage" id="stage" aria-label="תצוגת תלת-ממד">
+    <canvas id="cv"></canvas>
+    <div class="chips" id="chips"></div>
+    <div class="tools">
+      <button class="btn" id="home" type="button">מבט על כל החלק</button>
+      <button class="btn" id="solo" type="button" aria-pressed="false">רק המדידה שנבחרה</button>
+    </div>
+    <div class="hint">גרירה מסובבת, גלגלת או צביטה מקרבת, לחיצה על מספר מתקרבת אליו</div>
+    <div class="msg" id="msg">טוען את התלת-ממד...</div>
+  </section>
+</main>
+<p class="foot"><b>כבר סגור:</b> טאג ה-UWB לפי דף הנתונים (13x23x2 מ"מ, שתי שורות של 8 פדים בצד, 1.27 מ"מ בין פד לפד). המספרים האפורים הם מדידות שכבר שלחת או ערכים מדף נתונים, ואפשר לתקן אותם. בכל מדידה כתוב מה מצאתי ברשת ומאיפה.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const PIN = 2.54, KEY = "table-remote-measure-v1", DOC = "measure/values";
+const KX = 34.3, KZ = 26.8, ux = u => u - KX, vz = v => v - KZ;
+/* screen numbers follow the maker drawing of the 7-pin GMT020-02 (same 62 x 37.25 outline) */
+const TX = 31.02, TZ = 18.64, TT = 1.2, XP = -TX + 2.8, HX1 = -TX + 2, HX2 = TX - 2, HZA = TZ - 4.5, HZB = HZA - 28;
+const GX1 = -TX + 5.6, GX2 = GX1 + 51.2, GZ1 = TZ - .85, GZ2 = GZ1 - 35.7;
+const JX = 24.125, JZ = 11.9;
+
+const PARTS = [
+ {id:"ks", name:`לוח KS5016`, info:`הלוח של ה-ESP32 שהלוח שלנו יתחבר מעליו. הכי חשוב כאן: מה הכי גבוה על הלוח, כדי שלא ייגע בלוח שלנו.`,
+  cam:{p:[-60,80,-100], t:[0,2,0]}, floor:-3.6, grid:200, dims:[
+  {id:"ks_hdr_h", n:`גובה השקע הצהוב`, how:`מהצד העליון של הלוח השחור ועד הקצה העליון של השקע הצהוב.`, tool:`מוט העומק של הקליבר`, exp:`8.5`, why:`קובע באיזה גובה הלוח שלנו יושב.`, a:[ux(26.67),0,vz(1.27)], b:[ux(26.67),8.5,vz(1.27)], off:[0,0,-7], view:[-.5,.35,-1]},
+  {id:"ks_pin_h", n:`גובה הפינים באמצע הלוח`, how:`מהצד העליון של הלוח ועד הקצה של הפין הכי גבוה בשורות השחור-אדום-צהוב (G/V/S).`, tool:`מוט העומק של הקליבר`, exp:`8.5`, why:`אם הם גבוהים כמו השקע הצהוב או יותר, הם ייגעו בתחתית הלוח שלנו ויעשו קצר.`, a:[ux(28.5),0,vz(10.2)], b:[ux(28.5),8.5,vz(10.2)], off:[-7,0,0], view:[-.55,1,-.35], zoom:55},
+  {id:"ks_jack_h", n:`גובה שקע החשמל`, how:`מהצד העליון של הלוח ועד החלק העליון של שקע החשמל (DC) הכתום.`, tool:`מוט העומק של הקליבר`, exp:`11`, why:`הוא יושב מתחת ללוח שלנו ואסור שייגע בו.`, a:[ux(5),0,vz(4.2)], b:[ux(5),11,vz(4.2)], off:[0,0,-7], view:[-.9,.4,-1]},
+  {id:"ks_usb_pos", n:`מיקום שקע ה-USB-C`, how:`לאורך הקצה עם השקעים: מהפינה של הלוח שליד שקע החשמל ועד האמצע של שקע ה-USB-C.`, tool:`לסתות חיצוניות`, why:`קובע איפה לחתוך חור לכבל בקופסה.`, a:[-KX,0,-KZ], b:[-KX,0,vz(41)], off:[-11,0,0], view:[-1,1,0]},
+  {id:"ks_hole_out", n:`מרחק בין שני חורים, מקצה לקצה`, how:`בצד הרחוק מה-USB-C. שימו את הלסתות הפנימיות בתוך שני החורים ופתחו החוצה: מהקצה הרחוק של חור אחד ועד הקצה הרחוק של השני. את המרחק בין המרכזים אחשב: התוצאה פחות קוטר החור.`, tool:`לסתות פנימיות`, why:`מאשר שהחורים במקום של לוח UNO רגיל.`, a:[ux(66.04),0,vz(7.62)-1.6], b:[ux(66.04),0,vz(35.56)+1.6], off:[6,0,0], view:[.8,1.3,0]},
+  {id:"ks_hole_d", n:`קוטר חור`, how:`הקוטר של החור עצמו, מצד לצד דרך המרכז.`, tool:`לסתות פנימיות`, exp:`3.2`, why:`קובע את גודל הבורג.`, a:[ux(66.04)-1.6,.15,vz(7.62)], b:[ux(66.04)+1.6,.15,vz(7.62)], view:[.3,1.4,-.4], zoom:16},
+  {id:"ks_pcb_t", n:`עובי הלוח`, how:`העובי של הלוח השחור עצמו, בקצה שלו.`, tool:`לסתות חיצוניות`, exp:`1.6`, a:[KX,-1.6,20], b:[KX,0,20], off:[5,0,0], view:[1,.3,.4], zoom:16},
+  {id:"ks_bottom_h", n:`מה בולט מתחת ללוח`, how:`מהצד התחתון של הלוח ועד הנקודה הכי נמוכה מתחתיו (הלחמות או קצוות של פינים).`, tool:`מוט העומק של הקליבר`, exp:`2`, why:`קובע את אורך העמודונים מתחת ללוח.`, a:[ux(36),-1.6,vz(1.27)], b:[ux(36),-3.6,vz(1.27)], off:[0,0,-7], view:[0,-.7,-1]},
+  {id:"ks_len", n:`אורך הלוח`, how:`מקצה לקצה בצד הארוך.`, known:"68.6", a:[-KX,0,KZ], b:[KX,0,KZ], off:[0,0,10], view:[0,1.2,1]},
+  {id:"ks_w", n:`רוחב הלוח`, how:`מקצה לקצה בצד הקצר.`, known:"53.59", a:[KX,0,-KZ], b:[KX,0,KZ], off:[14,0,0], view:[1,1.2,0]}
+ ]},
+ {id:"screen", name:`מסך`, info:`המסך GMT020-02-8P. מצאתי שרטוט של היצרן לגרסת 7 הפינים עם אותו גודל לוח, אז הציור כאן לפיו, אבל אצלך 8 פינים ולכן צריך לאשר במדידה. חסרים החורים (כדי להחזיק את הקצה הרחוק בברגים), הזכוכית (בשביל החלון במכסה), והפינים מאחור.`,
+  cam:{p:[-45,75,-70], t:[0,0,0]}, floor:-9.7, grid:140, dims:[
+  {id:"tft_hole_d", n:`קוטר חור`, how:`הקוטר של אחד מארבעת החורים בפינות.`, tool:`לסתות פנימיות`, a:[HX1,.15,HZA-1.25], b:[HX1,.15,HZA+1.25], view:[-.3,1.4,.3], zoom:16},
+  {id:"tft_hole_dz_out", n:`מרחק בין החורים לרוחב, מקצה לקצה`, how:`בקצה של הפינים. שימו את הלסתות הפנימיות בתוך שני החורים ופתחו החוצה: מהקצה הרחוק של חור אחד ועד הקצה הרחוק של השני. את המרחק בין המרכזים אחשב: התוצאה פחות קוטר החור.`, tool:`לסתות פנימיות`, a:[HX1,0,HZB-1.25], b:[HX1,0,HZA+1.25], off:[-11,0,0], view:[-1,1.2,0]},
+  {id:"tft_hole_dx_out", n:`מרחק בין החורים לאורך, מקצה לקצה`, how:`לאורך אותו צד, מהחור ליד הפינים לחור בקצה השני. שימו את הלסתות הפנימיות בתוך שני החורים ופתחו החוצה: מהקצה הרחוק של חור אחד ועד הקצה הרחוק של השני. את המרחק בין המרכזים אחשב: התוצאה פחות קוטר החור.`, tool:`לסתות פנימיות`, a:[HX1-1.25,0,HZB], b:[HX2+1.25,0,HZB], off:[0,0,-9], view:[0,1.2,-1]},
+  {id:"tft_hole_ex_e", n:`חור עד הקצה הקצר`, how:`בצד של הפינים. תפסו בלסתות החיצוניות את פס הלוח שבין קצה הלוח לחור: מקצה הלוח ועד הדופן הקרובה של החור. את המרכז אחשב: התוצאה ועוד חצי קוטר.`, tool:`לסתות חיצוניות`, a:[-TX,0,HZA], b:[HX1-1.25,0,HZA], off:[0,0,8], view:[-.4,1.2,1], zoom:22},
+  {id:"tft_hole_ez_e", n:`חור עד הקצה הארוך`, how:`בצד של הפין GND. תפסו בלסתות החיצוניות את פס הלוח שבין קצה הלוח לחור: מקצה הלוח ועד הדופן הקרובה של החור. את המרכז אחשב: התוצאה ועוד חצי קוטר.`, tool:`לסתות חיצוניות`, a:[HX2,0,HZA+1.25], b:[HX2,0,TZ], off:[8,0,0], view:[1,1.2,.4], zoom:22},
+  {id:"tft_pin_ex", n:`שורת הפינים עד הקצה`, how:`ממרכז הפינים ועד הקצה הקצר הקרוב. הכי קל למדוד מאחור.`, tool:`לסתות חיצוניות`, a:[-TX,0,-8.89], b:[XP,0,-8.89], off:[0,0,-3.5], view:[-.6,1.2,-.6], zoom:20},
+  {id:"tft_pin1_ez", n:`הפין GND עד הקצה הארוך`, how:`ממרכז הפין GND (הפד המרובע) ועד הקצה הארוך הקרוב אליו.`, tool:`לסתות חיצוניות`, a:[XP,0,8.89], b:[XP,0,TZ], off:[-6,0,0], view:[-1,1.2,.5], zoom:24},
+  {id:"tft_glass_t", n:`עובי הזכוכית`, how:`מהצד הקדמי של הלוח הכחול ועד פני הזכוכית.`, tool:`מוט העומק של הקליבר`, why:`קובע את הגובה של פני המסך מתחת למכסה.`, a:[5,0,17.4], b:[5,2.2,17.4], off:[0,0,5], view:[.3,.4,1], zoom:18},
+  {id:"tft_glass_w", n:`רוחב הזכוכית`, how:`הרוחב של המסגרת הלבנה של הזכוכית, מצד לצד.`, tool:`לסתות חיצוניות`, why:`קובע את גודל החלון במכסה.`, a:[15,2.2,GZ2], b:[15,2.2,GZ1], off:[0,5,0], view:[.6,1.2,0]},
+  {id:"tft_glass_l", n:`אורך הזכוכית`, how:`האורך של המסגרת הלבנה, מהקצה שליד הפינים ועד הקצה השני.`, tool:`לסתות חיצוניות`, why:`קובע את גודל החלון במכסה.`, a:[GX1,2.2,-6], b:[GX2,2.2,-6], off:[0,5,0], view:[0,1.2,-.6]},
+  {id:"tft_plastic", n:`גובה הפלסטיק של הפינים`, how:`מאחור: מהגב של הלוח ועד הקצה של הפלסטיק השחור שמחזיק את הפינים.`, tool:`מוט העומק של הקליבר`, exp:`2.5`, a:[XP,-TT,8.89], b:[XP,-TT-2.5,8.89], off:[-5,0,0], view:[-1,-.5,.5], zoom:20},
+  {id:"tft_tip", n:`מהגב עד קצות הפינים`, how:`מאחור: מהגב של הלוח ועד הקצה של הפינים.`, tool:`מוט העומק של הקליבר`, exp:`8.5`, why:`קובע כמה עמוק המסך נכנס לשקע.`, a:[XP,-TT,-8.89], b:[XP,-TT-8.5,-8.89], off:[-5,0,0], view:[-1,-.4,-.5]},
+  {id:"tft_glass_off", n:`מהפינים עד הזכוכית`, how:`ממרכז שורת הפינים ועד הקצה של הזכוכית. מדדת 3.42: אשר שזה ממרכז הפין.`, known:"3.42", a:[XP,2.2,4], b:[GX1,2.2,4], off:[0,4,0], view:[-.5,1.2,.6], zoom:18},
+  {id:"tft_pcb_t", n:`עובי הלוח`, how:`העובי של הלוח הכחול עצמו, בקצה שלו.`, tool:`לסתות חיצוניות`, why:`יחד עם עובי הזכוכית קובע את הגובה של המסך.`, a:[TX,-TT,5], b:[TX,0,5], off:[5,0,0], view:[1,.3,.4], zoom:16},
+  {id:"tft_len", n:`אורך הלוח`, how:`מקצה לקצה בצד הארוך.`, known:"62.04", a:[-TX,0,-TZ], b:[TX,0,-TZ], off:[0,0,-16], view:[0,1.2,-1]},
+  {id:"tft_w", n:`רוחב הלוח`, how:`מקצה לקצה בצד הקצר.`, known:"37.28", a:[TX,0,-TZ], b:[TX,0,TZ], off:[14,0,0], view:[1,1.2,0]}
+ ]},
+ {id:"joystick", name:`ג'ויסטיק`, info:`המודול השחור עם הפינים המכופפים. המודל צויר לפי התמונות ששלחת: שני החורים קרובים לקצה עם הפינים, והסטיק קרוב לקצה הרחוק. מעל המסגרת המתכתית יש כיפה שחורה רחבה, ומעליה כובע עליון בצורת פטריה לאגודל. אורך הלוח 48.25 מ"מ.`,
+  cam:{p:[58,70,92], t:[0,8,0]}, floor:-4.1, grid:140, k:.8, dims:[
+  {id:"joy_hole_d", n:`קוטר חור`, how:`הקוטר של אחד משני החורים העגולים.`, tool:`לסתות פנימיות`, exp:`4.8`, a:[12.1-2.4,.15,8], b:[12.1+2.4,.15,8], view:[.3,1.4,.3], zoom:18},
+  {id:"joy_hole_out", n:`מרחק בין החורים, מקצה לקצה`, how:`שימו את הלסתות הפנימיות בתוך שני החורים ופתחו החוצה: מהקצה הרחוק של חור אחד ועד הקצה הרחוק של החור השני. את המרחק בין המרכזים אני אחשב: התוצאה פחות קוטר החור.`, tool:`לסתות פנימיות`, exp:`20.8`, a:[12.1,.15,-10.4], b:[12.1,.15,10.4], view:[.5,1.4,0]},
+  {id:"joy_hole_ex_e", n:`חור עד הקצה עם הפינים`, how:`לכיוון הקצה הקצר שממנו יוצאים הפינים. תפסו בלסתות החיצוניות את פס הלוח שבין קצה הלוח לחור: מקצה הלוח ועד הדופן הקרובה של החור. את המרכז אחשב: התוצאה ועוד חצי קוטר.`, tool:`לסתות חיצוניות`, exp:`9.6`, a:[12.1+2.4,0,8], b:[JX,0,8], off:[0,0,12], view:[.3,1.2,1]},
+  {id:"joy_hole_ez_e", n:`חור עד הקצה הארוך`, how:`לכיוון הקצה הארוך הקרוב. תפסו בלסתות החיצוניות את פס הלוח שבין קצה הלוח לחור: מקצה הלוח ועד הדופן הקרובה של החור. את המרכז אחשב: התוצאה ועוד חצי קוטר.`, tool:`לסתות חיצוניות`, exp:`1.5`, a:[12.1,0,8+2.4], b:[12.1,0,JZ], off:[-7,0,0], view:[0,1.3,.6], zoom:20},
+    {id:"joy_stick_ex_e", n:`הכיפה עד הקצה`, how:`הסטיק במנוחה. לסת אחת של הקליבר נשענת על הקצה הקצר של הלוח (הצד עם הפינים), והלסת השנייה נוגעת בצד הכי רחב של הכיפה השחורה התחתונה, ליד השפה שלה. שני הקווים האנכיים בציור מראים את שתי נקודות המגע, והחץ שביניהם הוא המרחק. את מרכז הסטיק אחשב: התוצאה ועוד חצי קוטר הכיפה.`, tool:`לסתות חיצוניות`, exp:`21.2`, why:`קובע איפה החור במכסה.`, a:[2.95,10.9,0], b:[JX,10.9,0], off:[0,-10.9,0], view:[.1,.25,1], zoom:46, tgt:[8,6,0]},
+    {id:"joy_stick_h", n:`גובה הג'ויסטיק`, how:`מהצד העליון של הלוח ועד הנקודה הכי גבוהה של הכובע העליון.`, tool:`מוט העומק של הקליבר`, exp:`27.5`, why:`קובע את גובה הקופסה.`, a:[-9.4,0,0], b:[-9.4,27.4,0], off:[0,0,-17], view:[-.3,.3,-1]},
+    {id:"joy_cap_d", n:`קוטר הכיפה התחתונה`, how:`הכיפה השחורה הרחבה שמעל המסגרת המתכתית: הקוטר בחלק הכי רחב שלה, ליד השפה התחתונה.`, tool:`לסתות חיצוניות`, exp:`24.7`, why:`קובע את גודל החור במכסה, או אם המכסה יושב מעליה.`, a:[-21.75,10.9,0], b:[2.95,10.9,0], off:[0,0,15], view:[0,.3,1]},
+  {id:"joy_rim_h", n:`גובה השפה של הכיפה`, how:`מהצד העליון של הלוח ועד השפה התחתונה של הכיפה השחורה הרחבה.`, tool:`מוט העומק של הקליבר`, exp:`10.5`, why:`קובע אם המכסה יכול לשבת מעל הכיפה.`, a:[2.95,0,0], b:[2.95,10.5,0], off:[4,0,0], view:[.2,.2,1], zoom:45, tgt:[4,6,0]},
+  {id:"joy_pad_d", n:`קוטר הכובע העליון`, how:`הפטריה העליונה שעליה שמים את האגודל: הקוטר בחלק הכי רחב שלה.`, tool:`לסתות חיצוניות`, exp:`18.8`, why:`קובע את גודל החור במכסה אם רק הכובע העליון יוצא החוצה.`, a:[-18.8,25.2,0], b:[0,25.2,0], off:[0,6,0], view:[0,.3,1]},
+    {id:"joy_pin_ex", n:`הפינים עד הקצה (מלמטה)`, how:`הפכו את המודול: ממרכז ההלחמות של הפינים ועד הקצה הקצר הקרוב.`, tool:`לסתות חיצוניות`, exp:`9`, why:`צריך את זה אם מחליפים את הפינים המכופפים בפינים ישרים.`, a:[15.1,-1.6,-5.08], b:[JX,-1.6,-5.08], off:[0,-4,0], view:[.6,-1.2,-.5], zoom:26},
+    {id:"joy_pin_ez", n:`הפין G עד הקצה הארוך (מלמטה)`, how:`מלמטה: ממרכז ההלחמה של הפין G ועד הקצה הארוך הקרוב.`, tool:`לסתות חיצוניות`, exp:`6.8`, a:[15.1,-1.6,-5.08], b:[15.1,-1.6,-JZ], off:[0,-4,0], view:[.6,-1.2,-.5], zoom:26},
+  {id:"joy_pcb_t", n:`עובי הלוח`, how:`העובי של הלוח השחור עצמו, בקצה שלו.`, tool:`לסתות חיצוניות`, exp:`1.6`, a:[-JX,-1.6,6], b:[-JX,0,6], off:[-5,0,0], view:[-1,.3,.4], zoom:16},
+  {id:"joy_back_h", n:`מה בולט מתחת ללוח`, how:`מהצד התחתון של הלוח ועד הנקודה הכי נמוכה מתחתיו (ההלחמות של הג'ויסטיק).`, tool:`מוט העומק של הקליבר`, exp:`2.5`, why:`קובע את אורך העמודונים.`, a:[-9.4,-1.6,-7], b:[-9.4,-4.1,-7], off:[0,0,-6], view:[-.3,-.6,-1]},
+  {id:"joy_len", n:`אורך הלוח`, how:`מקצה לקצה בצד הארוך. אשר שזה 48.25 מ"מ.`, known:"48.25", a:[-JX,0,-JZ], b:[JX,0,-JZ], off:[0,0,-9], view:[0,1.2,-1]},
+  {id:"joy_w", n:`רוחב הלוח`, how:`מקצה לקצה בצד הקצר.`, known:"23.79", a:[JX,0,-JZ], b:[JX,0,JZ], off:[13,0,0], view:[1,1.2,0]}
+ ]},
+ {id:"button", name:`כפתור`, info:`כפתור 12x12 עם כובע צהוב. חסרים הגבהים והקטרים בשביל החורים במכסה. מיקום הרגליים ורוחבן מולאו מדפי נתונים של כפתור זהה, תבדוק במבט שזה מתאים.`,
+  cam:{p:[30,26,40], t:[0,3.5,0]}, floor:-3.5, grid:60, k:.45, dims:[
+  {id:"btn_leg_x", n:`מרחק בין הרגליים לרוחב`, how:`ממרכז רגל בצד אחד של הגוף ועד מרכז הרגל שמולה בצד השני.`, tool:`לסתות חיצוניות`, exp:`12.5`, why:`קובע את מיקום החורים בלוח.`, a:[-6.25,-2,2.5], b:[6.25,-2,2.5], off:[0,0,7], view:[0,.3,1]},
+  {id:"btn_leg_w", n:`רוחב רגל`, how:`הצד הרחב של רגל אחת.`, tool:`לסתות חיצוניות`, why:`קובע את גודל החור בלוח.`, a:[-6.25,-2.8,-3], b:[-6.25,-2.8,-2], off:[-3,0,0], view:[-1,.2,0], zoom:10},
+  {id:"btn_body_h", n:`גובה הגוף השחור`, how:`מתחתית הגוף השחור (בלי הרגליים) ועד הצד העליון שלו, כולל המכסה המתכתי.`, tool:`לסתות חיצוניות`, a:[-5.96,0,5.96], b:[-5.96,3.8,5.96], off:[-6,0,0], view:[-1,.3,.6], zoom:24},
+  {id:"btn_total_h", n:`גובה כולל עם הכובע`, how:`מתחתית הגוף השחור ועד החלק העליון של הכובע הצהוב.`, tool:`לסתות חיצוניות`, why:`קובע כמה הכפתור בולט מהמכסה.`, a:[0,0,0], b:[0,12,0], off:[10,0,0], view:[1,.3,.4]},
+  {id:"btn_cap_d", n:`קוטר הכובע`, how:`הקוטר של הכובע הצהוב, למעלה.`, tool:`לסתות חיצוניות`, why:`קובע את גודל החור במכסה.`, a:[-5.65,12,0], b:[5.65,12,0], off:[0,4,0], view:[0,.6,1]},
+  {id:"btn_flange_d", n:`קוטר השוליים של הכובע`, how:`הקוטר של הטבעת הרחבה בתחתית הכובע.`, tool:`לסתות חיצוניות`, a:[-6.3,5.2,0], b:[6.3,5.2,0], view:[0,.3,1]},
+  {id:"btn_leg_len", n:`אורך הרגליים`, how:`מתחתית הגוף השחור ועד הקצה של הרגל.`, tool:`לסתות חיצוניות`, exp:`3.5`, a:[6.25,0,-2.5], b:[6.25,-3.5,-2.5], off:[0,0,-5], view:[.6,.1,-1], zoom:24},
+  {id:"btn_body", n:`גודל הגוף`, how:`הרוחב של הגוף השחור.`, known:"11.92", a:[-5.96,0,-5.96], b:[5.96,0,-5.96], off:[0,0,-7], view:[0,1,-1]},
+  {id:"btn_gap", n:`רווח בין הרגליים`, how:`מבפנים: הרווח בין שתי הרגליים שבאותו צד.`, known:"4.11", a:[6.25,-2,-2], b:[6.25,-2,2], off:[4,0,0], view:[1,.2,0], zoom:18}
+ ]}
+];
+/* values found online; sure = the source states it for a matching part, so it is prefilled */
+const SRC = {
+  ard: "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+  ks: "https://docs.keyestudio.com/projects/KS5016/en/latest/docs/",
+  gm: "https://goldenmorninglcd.com/tft-display-module/2-inch-240x320-st7789v-gmt020-02/",
+  kj: "https://docs.keyestudio.com/projects/KS0590-KS0594/en/latest/docs/Arduino_C_Tutorial.html",
+  lego: "https://www.bricklink.com/help.asp?helpID=261",
+  hc: "https://atta.szlcsc.com/upload/public/pdf/source/20250430/C5AB22AB58EC9FF3B7E8D38288281435.pdf",
+  tl: "https://www.tlcelectronics.com/pub/media/wysiwyg/Datasheets/TL1100.pdf",
+  cap: "https://atta.szlcsc.com/upload/public/pdf/source/20260312/4CC32119C8DC29EC2B5082175F559B8C.pdf",
+  ada: "https://www.adafruit.com/products/1009"
+};
+const GM7 = `שרטוט היצרן לגרסת 7 הפינים`;
+const WEB = {
+  ks_len: ["69", `Keyestudio, מעוגל`, "ks"], ks_w: ["54", `Keyestudio, מעוגל`, "ks"],
+  ks_hole_out: ["31.14", `תקן Arduino UNO: 27.94 בין המרכזים ועוד קוטר 3.2`, "ard", true], ks_hole_d: ["3.2", `תקן Arduino UNO`, "ard", true],
+  tft_len: ["62.00", GM7, "gm"], tft_w: ["37.25", GM7, "gm"], tft_hole_d: ["2.5", GM7, "gm", true],
+  tft_hole_dz_out: ["30.5", GM7 + `: 28.00 בין המרכזים ועוד קוטר 2.5`, "gm", true], tft_hole_dx_out: ["60.5", GM7 + `: 58.00 בין המרכזים ועוד קוטר 2.5`, "gm", true], tft_hole_ex_e: ["0.75", GM7 + `: 2.0 עד המרכז פחות חצי קוטר`, "gm", true],
+  tft_hole_ez_e: ["3.25", GM7 + `: 4.5 עד המרכז פחות חצי קוטר`, "gm", true], tft_pin_ex: ["2.8", GM7, "gm", true], tft_pin1_ez: ["10.72", GM7 + `, אצלך 8 פינים אז כנראה שונה`, "gm"],
+  tft_glass_t: ["2.2", GM7, "gm", true], tft_glass_w: ["35.7", GM7, "gm", true], tft_glass_l: ["51.2", GM7, "gm", true],
+  tft_glass_off: ["2.8", GM7, "gm"], tft_pcb_t: ["1.2", GM7, "gm", true],
+  joy_len: ["47.6", `Keyestudio`, "kj"], joy_w: ["23.8", `Keyestudio`, "kj"],
+  joy_hole_d: ["4.8", `תקן חור LEGO Technic`, "lego", true], joy_stick_h: ["34.5", `Keyestudio, הגובה של כל המודול`, "kj"],
+  btn_leg_x: ["12.5", `דפי הנתונים HCTL TC-1212-7.3 ו-E-Switch TL1100`, "hc", true],
+  btn_leg_w: ["1.0", `דפי הנתונים HCTL TC-1212-7.3 ו-E-Switch TL1100`, "hc", true],
+  btn_body_h: ["3.3", `HCTL בלי המכסה, ב-TL1100 זה 4.0`, "hc"], btn_leg_len: ["3.5", `E-Switch TL1100`, "tl"],
+  btn_gap: ["4.0", `HCTL TC-1212-7.3`, "hc"], btn_total_h: ["12", `Adafruit, בערך`, "ada"],
+  btn_cap_d: ["11.3", `כובע Fugang MT-501, אולי לא שלך`, "cap"], btn_flange_d: ["12.6", `כובע Fugang MT-501, אולי לא שלך`, "cap"]
+};
+PARTS.forEach(p => p.dims.forEach(d => {
+  const w = WEB[d.id];
+  if (w) d.web = { v: w[0], s: w[1], u: SRC[w[2]], sure: !!w[3] };
+  d.pre = d.known || (d.web && d.web.sure ? d.web.v : "");
+}));
+const ALL = PARTS.flatMap(p => p.dims);
+const BYID = Object.fromEntries(ALL.map(d => [d.id, d]));
+
+let values = {};
+try { values = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { values = {}; }
+ALL.forEach(d => { if (d.pre && values[d.id] == null) values[d.id] = d.pre; });
+
+const norm = s => String(s == null ? "" : s).trim().replace(",", ".");
+const isNum = s => s === "" || /^\d+(\.\d+)?$/.test(s);
+const filled = id => norm(values[id]) !== "";
+let part = PARTS.find(p => "#" + p.id === location.hash) || PARTS[0];
+let sel = null, solo = false;
+
+/* ---------- panel and tabs ---------- */
+function renderTabs() {
+  $("#tabs").innerHTML = PARTS.map(p => {
+    const n = p.dims.filter(d => filled(d.id)).length;
+    return `<button class="tab" role="tab" type="button" data-p="${p.id}" aria-selected="${p === part}">${p.name} <small>${n}/${p.dims.length}</small></button>`;
+  }).join("");
+  const done = ALL.filter(d => filled(d.id)).length;
+  $("#ptxt").textContent = `${done} מתוך ${ALL.length} מדידות`;
+  $("#pbar").style.width = (100 * done / ALL.length) + "%";
+}
+function rowState(d) { return (filled(d.id) ? "done " : "") + (d.pre && norm(values[d.id]) === d.pre ? "known" : ""); }
+function renderList() {
+  $("#pinfo").innerHTML = `<h2>${part.name}</h2><p>${part.info}</p>`;
+  $("#list").innerHTML = part.dims.map((d, i) => `
+    <li class="row ${rowState(d)} ${sel === d ? "sel" : ""}" data-id="${d.id}">
+      <button class="rh" type="button" data-go="${d.id}"><span class="num">${i + 1}</span><span class="nm">${d.n}</span><span class="val" data-v="${d.id}"></span></button>
+      <div class="det">
+        <p>${d.how}</p>
+        <div class="facts">${d.tool ? `<span>כלי: ${d.tool}</span>` : ""}${d.exp && !d.web ? `<span>בערך ${d.exp} מ"מ</span>` : ""}${d.known ? `<span>כבר מדדת</span>` : ""}</div>
+        ${d.web ? `<p class="web">${d.web.sure ? `מולא כברירת מחדל` : `נמצא ברשת`}: <b>${d.web.v} מ"מ</b> (<a href="${d.web.u}" target="_blank" rel="noopener">${d.web.s}</a>)${d.web.sure ? `. אם המדידה שלך יוצאת אחרת, תקליד אותה במקום.` : `. לא מילאתי, צריך למדוד.`}</p>` : ""}
+        ${d.why ? `<p class="why">${d.why}</p>` : ""}
+        <label class="inp">הערך במ"מ <input inputmode="decimal" autocomplete="off" data-in="${d.id}" id="in-${d.id}"></label>
+      </div>
+    </li>`).join("");
+  part.dims.forEach(d => { const el = $("#in-" + d.id); el.value = values[d.id] || ""; });
+  $("#note").value = values["note_" + part.id] || "";
+  refreshVals();
+}
+function refreshVals() {
+  part.dims.forEach(d => {
+    const v = norm(values[d.id]);
+    const s = document.querySelector(`[data-v="${d.id}"]`);
+    if (s) { s.textContent = v ? v + " מ\"מ" : "חסר"; s.className = "val" + (v ? "" : " miss"); }
+    const row = document.querySelector(`.row[data-id="${d.id}"]`);
+    if (row) row.className = `row ${rowState(d)} ${sel === d ? "sel" : ""}`;
+    const c = chipEls[d.id];
+    if (c) c.el.classList.toggle("known", !!(d.pre && v === d.pre));
+  });
+  renderTabs();
+}
+function setVal(id, raw, from) {
+  values[id] = raw;
+  const v = norm(raw), ok = isNum(v);
+  const a = $("#in-" + id); if (a && a !== from) a.value = raw;
+  const c = chipEls[id]; if (c && c.inp !== from) c.inp.value = raw;
+  [a, c && c.inp].forEach(e => e && e.classList.toggle("bad", !ok));
+  refreshVals(); schedule();
+}
+
+/* ---------- saving ---------- */
+let docRef = null, writing = false, again = false, tmr = null, focusedId = null;
+const setSave = t => { $("#save").textContent = t; };
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(values)); } catch (e) { /* private mode */ } }
+function schedule() { saveLocal(); clearTimeout(tmr); setSave("שומר..."); tmr = setTimeout(flush, 700); }
+async function flush() {
+  if (!docRef) { setSave("נשמר בדפדפן הזה"); return; }
+  if (writing) { again = true; return; }
+  writing = true;
+  try { await docRef.set({ values: { ...values }, updatedAt: new Date().toISOString() }); setSave("נשמר, ו-Claude יכול לקרוא את זה"); }
+  catch (e) { setSave("השמירה בענן נכשלה, נשמר רק בדפדפן הזה"); }
+  writing = false;
+  if (again) { again = false; flush(); }
+}
+function connectDb() {
+  const use = window.claude && window.claude.use;
+  if (!use) return;
+  window.claude.use("db").then(db => {
+    if (!db) return;
+    docRef = db.doc(DOC);
+    let first = true;
+    const wait = setTimeout(() => setSave("אין חיבור לשמירה בענן, נשמר בדפדפן הזה"), 10000);
+    docRef.onSnapshot(snap => {
+      if (snap.metadata.hasPendingWrites) return;
+      if (!snap.metadata.fromCache) clearTimeout(wait);
+      const remote = (snap.exists && snap.data() && snap.data().values) || {};
+      let localExtra = false;
+      if (first) { Object.keys(values).forEach(k => { if (remote[k] == null && norm(values[k]) !== "") localExtra = true; }); }
+      Object.keys(remote).forEach(k => { if (k !== focusedId && typeof remote[k] === "string") values[k] = remote[k]; });
+      if (first) { first = false; renderList(); syncChips(); if (localExtra || !snap.exists) flush(); else setSave("נשמר, ו-Claude יכול לקרוא את זה"); }
+      else { syncChips(); refreshVals(); }
+      saveLocal();
+    }, () => { clearTimeout(wait); docRef = null; setSave("אין חיבור לשמירה בענן, נשמר בדפדפן הזה"); });
+  }).catch(() => {});
+}
+
+/* ---------- copy ---------- */
+function asText() {
+  return PARTS.map(p => [p.name, ...p.dims.map((d, i) => `  ${i + 1}. ${d.n} [${d.id}]: ${norm(values[d.id]) || "חסר"}`),
+    values["note_" + p.id] ? "  הערות: " + values["note_" + p.id] : ""].filter(Boolean).join("\n")).join("\n\n");
+}
+$("#copy").addEventListener("click", async () => {
+  const t = asText();
+  try { await navigator.clipboard.writeText(t); $("#copy").textContent = "הועתק"; setTimeout(() => { $("#copy").textContent = "העתקת כל המדידות"; }, 1600); }
+  catch (e) { const o = $("#copyout"); o.value = t; o.style.display = "block"; o.focus(); o.select(); }
+});
+
+/* ---------- events ---------- */
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) showPart(PARTS.find(p => p.id === b.dataset.p)); });
+$("#list").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { pick(BYID[b.dataset.go], true); } });
+$("#list").addEventListener("input", e => { const i = e.target.closest("[data-in]"); if (i) setVal(i.dataset.in, i.value, i); });
+$("#list").addEventListener("focusin", e => { const i = e.target.closest("[data-in]"); if (i) focusedId = i.dataset.in; });
+$("#list").addEventListener("focusout", () => { focusedId = null; });
+$("#note").addEventListener("input", e => { values["note_" + part.id] = e.target.value; schedule(); });
+window.addEventListener("hashchange", () => { const p = PARTS.find(x => "#" + x.id === location.hash); if (p && p !== part) showPart(p); });
+
+/* ---------- 3D ---------- */
+const chipEls = {};
+let three = null;
+function syncChips() { Object.entries(chipEls).forEach(([id, c]) => { if (id !== focusedId) c.inp.value = values[id] || ""; }); }
+
+function start3D() {
+  if (!window.THREE || !THREE.OrbitControls) { $("#msg").textContent = "התלת-ממד לא נטען. אפשר עדיין למלא את הרשימה בצד."; return; }
+  const stage = $("#stage"), cv = $("#cv");
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 2000);
+  const controls = new THREE.OrbitControls(camera, cv);
+  controls.enableDamping = true; controls.dampingFactor = 0.12; controls.minDistance = 6; controls.maxDistance = 600;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f88, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(-60, 120, -40); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(80, 40, 90); scene.add(fill);
+
+  const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? 0.65, metalness: o.m ?? 0.05 });
+  const MT = { pcb: std(0x161718), blue: std(0x1d5591), yellow: std(0xf0c21a), jack: std(0xe7a44a), metal: std(0xbfc4c9, { r: .35, m: .7 }),
+    gold: std(0xd2ab55, { r: .35, m: .8 }), dark: std(0x050606), white: std(0xf1f1ec), glass: std(0x0b0e12, { r: .15, m: .2 }),
+    black: std(0x1e1f21), red: std(0xc6263b), wpin: std(0xe8e8e8), solder: std(0xc3c7cb, { r: .3, m: .7 }), cap: std(0x26292c, { r: .9 }), btn: std(0xf4c51f, { r: .35 }) };
+
+  const boxB = (g, w, h, d, m, x, y0, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y0 + h / 2, z); g.add(o); return o; };
+  const cyl = (g, rt, rb, h, m, x, y0, z) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 40), m); o.position.set(x, y0 + h / 2, z); g.add(o); return o; };
+  const hole = (g, r, x, z, t) => {
+    const ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 0.9, 40), MT.gold); ring.rotation.x = -Math.PI / 2; ring.position.set(x, 0.02, z); g.add(ring);
+    cyl(g, r, r, t + 0.08, MT.dark, x, -t - 0.04, z);
+  };
+  const male = (g, us, vs, col) => us.forEach((u, iu) => vs.forEach((v, iv) => {
+    boxB(g, 2.5, 2.5, 2.5, col(iu, iv), ux(u), 0, vz(v)); boxB(g, .64, 6, .64, MT.gold, ux(u), 2.5, vz(v));
+  }));
+  const GVS = [MT.black, MT.red, MT.yellow];
+
+  function buildKS(g) {
+    boxB(g, 68.6, 1.6, 53.59, MT.pcb, 0, -1.6, 0);
+    [[27.94, 8, 2.54], [50.8, 6, 2.54], [18.796, 10, 50.8], [45.72, 8, 50.8]].forEach(([u0, n, v]) => {
+      const cu = u0 + (n - 1) * 1.27;
+      boxB(g, n * PIN, 8.5, PIN, MT.yellow, ux(cu), 0, vz(v));
+      for (let i = 0; i < n; i++) boxB(g, 1, .05, 1, MT.dark, ux(u0 + i * PIN), 8.5, vz(v));
+      boxB(g, n * PIN - .6, 2, 1.2, MT.solder, ux(cu), -3.6, vz(v));
+    });
+    [[13.97, 2.54], [15.24, 50.8], [66.04, 7.62], [66.04, 35.56]].forEach(([u, v]) => hole(g, 1.6, ux(u), vz(v), 1.6));
+    boxB(g, 14, 11, 9.6, MT.jack, ux(5), 0, vz(9));
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, .4, 30), MT.dark); bar.rotation.z = Math.PI / 2; bar.position.set(ux(-2) - .2, 6, vz(9)); g.add(bar);
+    boxB(g, 7.4, 3.2, 8.9, MT.metal, ux(2.7), 0, vz(41));
+    boxB(g, .3, 2.2, 7.6, MT.dark, ux(-1) - .1, .5, vz(41));
+    boxB(g, 6, 3.4, 6, MT.metal, ux(4), 0, vz(50)); cyl(g, 1.8, 1.8, 1.2, MT.black, ux(4), 3.4, vz(50));
+    boxB(g, 25.5, .8, 18, MT.black, ux(51.25), 0, vz(21.4)); boxB(g, 17.5, 2.4, 16, MT.metal, ux(54.5), .8, vz(21.4));
+    const six = [0, 1, 2, 3, 4, 5].map(i => i * PIN);
+    male(g, [28.5, 31.04, 33.58], six.map(s => 10.2 + s), iu => GVS[iu]);
+    male(g, [29.5, 32.04, 34.58], [29.3, 31.84, 34.38], iu => [MT.red, MT.yellow, MT.wpin][iu]);
+    male(g, six.map(s => 27 + s), [40.6, 43.14, 45.68], (iu, iv) => GVS[iv]);
+    male(g, six.map(s => 45 + s), [40.6, 43.14, 45.68], (iu, iv) => GVS[iv]);
+  }
+  function buildScreen(g) {
+    boxB(g, 62.04, TT, 37.28, MT.blue, 0, -TT, 0);
+    [[HX1, HZB], [HX1, HZA], [HX2, HZB], [HX2, HZA]].forEach(([x, z]) => hole(g, 1.25, x, z, TT));
+    boxB(g, 51.2, 2.05, 35.7, MT.white, (GX1 + GX2) / 2, 0, (GZ1 + GZ2) / 2);
+    boxB(g, 46.6, .15, 33.6, MT.glass, (GX1 + GX2) / 2 - .4, 2.05, (GZ1 + GZ2) / 2);
+    boxB(g, 3.2, .3, 18, MT.black, 27.6, 0, 0);
+    boxB(g, PIN, 2.5, 8 * PIN, MT.black, XP, -TT - 2.5, 0);
+    for (let i = 0; i < 8; i++) { const z = 8.89 - i * PIN; boxB(g, .64, 8.5, .64, MT.gold, XP, -TT - 8.5, z); cyl(g, .75, .75, .5, MT.solder, XP, 0, z); }
+    boxB(g, 6.5, 1.6, 3.5, MT.black, 6, -3.2, -6); boxB(g, 3, 1, 2, MT.black, 12, -2.6, 8);
+  }
+  function buildJoy(g) {
+    const SX = -9.4, HP = 15.1;
+    boxB(g, 48.25, 1.6, 23.79, MT.pcb, 0, -1.6, 0);
+    [[12.1, -8], [12.1, 8]].forEach(([x, z]) => hole(g, 2.4, x, z, 1.6));
+    boxB(g, 2.5, 2.5, 5 * PIN, MT.yellow, HP + 2.5, 0, 0);
+    for (let i = 0; i < 5; i++) {
+      const z = -5.08 + i * PIN;
+      boxB(g, .64, 3.9 + 1.27, .64, MT.gold, HP, -2.6, z);
+      boxB(g, JX + 1.6 - HP, .64, .64, MT.gold, (HP + JX + 1.6) / 2, .95, z);
+      cyl(g, .8, .8, 1, MT.solder, HP, -2.6, z);
+    }
+    boxB(g, 16, 10.4, 16, MT.metal, SX, 0, 0);
+    boxB(g, 10, 8.5, 3, MT.black, SX, 0, 9.5);
+    boxB(g, 3, 8.5, 10, MT.black, SX - 9.5, 0, 0);
+    boxB(g, 6, 4, 2, MT.black, SX, 0, -9);
+    cyl(g, 12.35, 12.35, .8, MT.cap, SX, 10.5, 0);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(12.35, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), MT.cap);
+    dome.scale.y = (19 - 11.3) / 12.35; dome.position.set(SX, 11.3, 0); g.add(dome);
+    cyl(g, 4.8, 4.8, 4.5, MT.cap, SX, 18, 0);
+    cyl(g, 9.4, 7.6, 2, MT.cap, SX, 22.5, 0);
+    cyl(g, 9.4, 9.4, 1.4, MT.cap, SX, 24.5, 0);
+    cyl(g, 8.6, 9.4, 1.5, MT.cap, SX, 25.9, 0);
+    [[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(([x, z]) => boxB(g, 1.4, 2.5, 1, MT.solder, SX + x, -4.1, z));
+    [-2.5, 0, 2.5].forEach((t) => { cyl(g, .5, .5, 2.5, MT.solder, SX + t, -4.1, 10); cyl(g, .5, .5, 2.5, MT.solder, SX - 10, -4.1, t); });
+  }
+  function buildBtn(g) {
+    boxB(g, 11.92, 3.3, 11.92, MT.black, 0, 0, 0);
+    boxB(g, 11.6, .5, 11.6, MT.metal, 0, 3.3, 0);
+    boxB(g, 3.8, 3.5, 3.8, MT.black, 0, 3.8, 0);
+    cyl(g, 6.3, 6.3, 1.5, MT.btn, 0, 4.5, 0);
+    cyl(g, 5.65, 5.65, 6, MT.btn, 0, 6, 0);
+    [-1, 1].forEach(sx => [-1, 1].forEach(sz => boxB(g, .3, 4.8, 1, MT.metal, sx * 6.25, -3.5, sz * 2.5)));
+  }
+  const BUILD = { ks: buildKS, screen: buildScreen, joystick: buildJoy, button: buildBtn };
+
+  const v3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+  const UP = new THREE.Vector3(0, 1, 0);
+  const COL = { on: new THREE.Color(0x14c477), off: new THREE.Color(0x7f8d85) };
+  function rod(g, p, q, r, m) {
+    const len = p.distanceTo(q); if (len < 1e-4) return;
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), m);
+    o.position.copy(p).add(q).multiplyScalar(.5); o.quaternion.setFromUnitVectors(UP, q.clone().sub(p).normalize()); o.renderOrder = 10; g.add(o);
+  }
+  function cone(g, tip, dir, len, rad, m) {
+    const o = new THREE.Mesh(new THREE.ConeGeometry(rad, len, 18), m);
+    o.quaternion.setFromUnitVectors(UP, dir); o.position.copy(tip).addScaledVector(dir, -len / 2); o.renderOrder = 11; g.add(o);
+  }
+  function mkDim(d, k) {
+    const A = v3(d.a), B = v3(d.b), O = v3(d.off || [0, 0, 0]);
+    const A2 = A.clone().add(O), B2 = B.clone().add(O), L = A2.distanceTo(B2);
+    const m = new THREE.MeshBasicMaterial({ color: COL.on, depthTest: false, transparent: true });
+    const me = new THREE.MeshBasicMaterial({ color: COL.on, depthTest: false, transparent: true, opacity: .9 });
+    const g = new THREE.Group(), r = k * Math.max(.06, Math.min(.16, L * .03)), h = k * Math.min(2.4, L * .26);
+    rod(g, A2, B2, r, m);
+    const u = B2.clone().sub(A2).normalize();
+    cone(g, B2, u, h, h * .36, m); cone(g, A2, u.clone().negate(), h, h * .36, m);
+    if (O.length() > .01) { const n = O.clone().normalize(); rod(g, A, A2.clone().addScaledVector(n, 1.2 * k), r * .75, me); rod(g, B, B2.clone().addScaledVector(n, 1.2 * k), r * .75, me); }
+    return { g, m, me, mid: A2.clone().add(B2).multiplyScalar(.5), L };
+  }
+
+  const groups = {};
+  PARTS.forEach(p => {
+    const g = new THREE.Group(); BUILD[p.id](g);
+    const grid = new THREE.GridHelper(p.grid, p.grid / 10, 0x9aa59e, 0xc3cbc5); grid.position.y = p.floor - .02; grid.material.transparent = true; grid.material.opacity = .55; g.add(grid);
+    const dg = new THREE.Group(); g.add(dg);
+    p.dims.forEach(d => { d.obj = mkDim(d, p.k || 1); dg.add(d.obj.g); });
+    g.visible = false; scene.add(g); groups[p.id] = { g, grid };
+  });
+
+  const chipsBox = $("#chips");
+  function buildChips() {
+    chipsBox.innerHTML = ""; Object.keys(chipEls).forEach(k => delete chipEls[k]);
+    part.dims.forEach((d, i) => {
+      const el = document.createElement("div"); el.className = "chip"; el.dataset.id = d.id;
+      el.innerHTML = `<button class="cn" type="button" aria-label="התקרבות למדידה ${i + 1}">${i + 1}</button><input inputmode="decimal" autocomplete="off" placeholder="?" aria-label="${d.n} במ&quot;מ">`;
+      const inp = el.querySelector("input"); inp.value = values[d.id] || "";
+      el.querySelector(".cn").addEventListener("click", () => pick(d, true));
+      inp.addEventListener("focus", () => { focusedId = d.id; pick(d, false); });
+      inp.addEventListener("blur", () => { focusedId = null; });
+      inp.addEventListener("input", () => setVal(d.id, inp.value, inp));
+      chipsBox.appendChild(el); chipEls[d.id] = { el, inp, d };
+    });
+    styleSel();
+  }
+
+  let tw = null;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fly(pos, tgt) {
+    if (reduce) { camera.position.copy(pos); controls.target.copy(tgt); return; }
+    tw = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, s: performance.now(), dur: 650 };
+  }
+  function viewFor(d) {
+    const o = d.obj; let dir = d.view ? v3(d.view) : new THREE.Vector3(.4, 1.2, .6);
+    dir.normalize();
+    const dist = d.zoom || Math.min(170, Math.max(36 * (part.k || 1), o.L * 2.8));
+    const t = d.tgt ? v3(d.tgt) : o.mid.clone();
+    return { pos: t.clone().addScaledVector(dir, dist), tgt: t };
+  }
+  /* portrait stages need the camera further back to fit the whole part */
+  const homePos = p => { const t = v3(p.cam.t); return v3(p.cam.p).sub(t).multiplyScalar(Math.max(1, 1.05 / camera.aspect)).add(t); };
+  function home() { fly(homePos(part), v3(part.cam.t)); }
+
+  function styleSel() {
+    part.dims.forEach(d => {
+      const on = !sel || sel === d;
+      d.obj.m.color.copy(on ? COL.on : COL.off); d.obj.me.color.copy(on ? COL.on : COL.off);
+      d.obj.m.opacity = on ? 1 : .55;
+      d.obj.g.visible = !solo || !sel || sel === d;
+      const c = chipEls[d.id];
+      if (c) { c.el.classList.toggle("sel", sel === d); c.el.classList.toggle("dim", !!sel && sel !== d); }
+    });
+  }
+  three = {
+    show(p) {
+      Object.entries(groups).forEach(([id, o]) => { o.g.visible = id === p.id; });
+      buildChips(); camera.position.copy(homePos(p)); controls.target.copy(v3(p.cam.t)); tw = null;
+    },
+    pick(d, go) { styleSel(); if (go && d) { const v = viewFor(d); fly(v.pos, v.tgt); } },
+    home, styleSel
+  };
+
+  function themeColors() {
+    const bg = getComputedStyle(stage).backgroundColor;
+    renderer.setClearColor(new THREE.Color(bg));
+    const dark = new THREE.Color(bg).getHSL({}).l < .3;
+    Object.values(groups).forEach(o => { o.grid.material.color && o.grid.material.color.set(dark ? 0x3b4a41 : 0xb4beb7); });
+  }
+  new MutationObserver(themeColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeColors);
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(stage);
+
+  const tmp = new THREE.Vector3();
+  function placeChips() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    Object.values(chipEls).forEach(({ el, d }) => {
+      const hidden = solo && sel && sel !== d;
+      tmp.copy(d.obj.mid).project(camera);
+      const off = hidden || tmp.z > 1 || Math.abs(tmp.x) > 1.15 || Math.abs(tmp.y) > 1.15;
+      el.classList.toggle("off", off);
+      if (!off) el.style.transform = `translate(${(tmp.x + 1) / 2 * w}px,${(1 - tmp.y) / 2 * h}px) translate(-50%,-50%)`;
+    });
+  }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function loop(now) {
+    if (tw) {
+      const k = Math.min(1, (now - tw.s) / tw.dur), e = ease(k);
+      camera.position.lerpVectors(tw.p0, tw.p1, e); controls.target.lerpVectors(tw.t0, tw.t1, e);
+      if (k >= 1) tw = null;
+    }
+    controls.update(); renderer.render(scene, camera); placeChips();
+    requestAnimationFrame(loop);
+  }
+  controls.addEventListener("start", () => { tw = null; });
+  $("#home").addEventListener("click", home);
+  $("#solo").addEventListener("click", e => { solo = !solo; e.currentTarget.setAttribute("aria-pressed", solo); styleSel(); });
+  resize(); themeColors(); three.show(part);
+  $("#msg").remove();
+  requestAnimationFrame(loop);
+}
+
+function pick(d, go) {
+  sel = d; refreshVals();
+  if (three) three.pick(d, go);
+  if (go && window.innerWidth < 820) $("#stage").scrollIntoView({ block: "start", behavior: "smooth" });
+}
+function showPart(p) {
+  part = p; sel = null;
+  if (location.hash !== "#" + p.id) history.replaceState(null, "", "#" + p.id);
+  renderList(); if (three) { three.show(p); three.styleSel(); }
+}
+
+renderList();
+start3D();
+connectDb();
+}
+</script>
+</body>
+</html>

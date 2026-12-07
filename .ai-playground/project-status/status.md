@@ -7,21 +7,14 @@
 
 ---
 
-## Current Status
-**Last Updated:** 2026-10-23
-**Current Phase:** Anchor servo scanner design (v2 modeled and fit-checked, not printed); anchor bring-up still waiting on a CH340 adapter
-**Active Branch:** main tracking `origin/main` (`https://github.com/omers2008/dum-e.git`)
-
-### What We're Working On Now
-- v2 anchor scanner in `cad/anchor-scanner-v2/` is ready to print: head + bracket, 23/23 fit checks. | s5
-- Blocker for the scanner: need a 180 deg positional SG90; the one on hand is 360 deg continuous. | s5
-- Several dimensions are assumed, not measured (PCB thickness, plug, horn, servo wire exit, car plate holes). | s5
-- Anchor: Makerfabs says it must be set up via a CH340 adapter before use; not bought yet. | ref
-- Open question: Makerfabs sold us their own CP2102 adapter with the anchor, which contradicts "CH340 required". Follow-up email offered, not sent. | s4
-
-### Active Side Quests
-- All of `cad/` (anchor-scanner-v1, anchor-scanner-v2, tag-mount-v3, elevator-base-*), `.whiteboard/` and `.claude/launch.json` are untracked; ask the user before committing. | s5
-- Tag mount design (was the planned next step in s4) is parked behind the scanner. | s4, s5
+## Team Status
+Per-person state lives in `users/<user>/now.md` (phase, branch, focus, blockers, TODOs, how to
+resume); only that user edits it. Session history is one file per session in
+`users/<user>/sessions/<YYYY-MM-DD-HHMM>-<slug>.md`, written once and never edited. `<user>` is the
+local part of the git author email. A Ref like `dev1/2026-11-01-1430` names a session
+file. Legacy Refs from before the split resolve by glob: `s120` -> `users/*/sessions/*-s120-*.md`,
+`s84g` -> `*-s84-*`, `r82` / `ref` -> `*-ref-*`; old numbers collided between people, so read the
+match whose `summary:` fits. This file holds shared project facts only: no dates, no session index.
 
 ---
 
@@ -50,32 +43,20 @@
 | Open-back head frame (clears the 5 mm shield + back connector) | s5 |
 | Center hanger clip 10.5 mm behind the axis routes the cable; no cable hole | s5 |
 | Low bracket with two M3 slots (54 mm apart, +-4 mm) bolts to the car plate | s5 |
+| Cable strain relief: rib + U clip + zip-tie slot on the bracket back, ~25 mm slack loop to the head clip (chosen over the hollow axis for printing) | s6 |
 | CAD as build123d scripts + boolean overlap checks + three.js viewer | s5 |
 | One 5V >= 1 A supply for anchor, SG90 and ESP32 VIN; common ground | s5 |
 | Lidar: Slamtec RPLIDAR C1 (ToF, 12 m, IP54), replacing the YDLIDAR X2; buying from AliExpress or DFRobot | 2026-11-27 |
+| Table remote = one shield PCB on the Keyestudio ESP32 PLUS (KS5016, UNO headers): 2in TFT, joystick, 3 buttons, UWB tag power-only; firmware pins unchanged | shlomi.schwartz/2026-12-07-2102 |
+| Shield PCB generated from code (`design.py` + `layout.py` -> KiCad files) and verified by `check_netlist.py` / `check_pcb.py`, never hand-edited in KiCad | shlomi.schwartz/2026-12-07-2102 |
+| KS5016 header footprint is a project footprint: KiCad `Module:Arduino_UNO_R3` transposed (the real board is its mirror) | shlomi.schwartz/2026-12-07-2102 |
+| PCB routing by our own stdlib Python router (`route_pcb.py`), not Freerouting or pcbnew (KiCad Python is blocked) | shlomi.schwartz/2026-12-07-2102 |
 
 ### Reversed/Abandoned Decisions
 | Original Decision | Changed To | Ref |
 |-------------------|------------|-----|
 | v1 round 50 mm base, closed-pocket head, side cable | v2 low bracket + open frame (base too big for the car, cable would stretch) | s5 |
 | Cable hole in the base | Center hanger clip that turns with the head | s5 |
-
----
-
-## Completed Work
-
-### Session Archive
-Full session-by-session history lives in `.ai-playground/project-status/archive/` - append-only files capped at 300 lines each. Use the Lines range to read just the entry you need; the last row's end line is that file's current size. Open an archive file only when a "What is inside" summary matches what you need; do not bulk-read the folder.
-
-#### archive/sessions-001.md
-| Session | Date | Author | Lines | What is inside |
-|---------|------|--------|-------|----------------|
-| 1 | 2026-09-04 | shlomi | 1-7 | Anchor detected via CP2102 on macOS; throughput test shows baud ignored (84,150 B/s at any baud); failed decode attempts not to retry. |
-| 2 | 2026-09-04 | shlomi | 9-18 | Silicon Labs v6.0.3 macOS driver: 63-byte replay at ~525 KB/s, impossible for UART; Makerfabs docs say any USB-TTL works; decision to cross-check on Windows. |
-| 3 | 2026-09-04 | shlomi | 20-31 | Windows CP210x driver install (COM5), 0 bytes from anchor at all bauds, loopback passes, wiring colors validated, Makerfabs Assistant shows empty port list. |
-| ref | 2026-10-04 | shlomi | 33-41 | Ported reference: Makerfabs CH340 reply, tag label/antenna details, anchor and tag pin maps, full 81-byte positioning frame layout, datasheet sources, driver environment. |
-| 4 | 2026-10-04 | shlomi | 43-56 | Tag datasheet dimensions (13x23x2, 1.27 pitch, pad rows 2.0-10.89 mm from pad end, antenna end clear), power-only wiring, order #000027927 (2 tags, Makerfabs CP2102), existing cad/tag-mount-v3, status migration. |
-| 5 | 2026-10-23 | shlomi | 58-64 | SG90 anchor scanner: v1 round base (rejected for the car), v2 bracket + open-back slide-in head + center hanger clip, plug-window lock, horn screw access, 23 fit checks, car stand-in viewer, anchor back shield/connector geometry, wiring, unmeasured assumptions. |
 
 ---
 
@@ -87,34 +68,6 @@ Full session-by-session history lives in `.ai-playground/project-status/archive/
 
 ### Deferred Decisions
 - Ask Makerfabs to clarify CP2102 vs CH340 before buying a CH340, or just buy one (cheap). | s4
-
----
-
-## TODO - Upcoming Tasks
-
-### High Priority
-- [ ] Get a 180 deg positional SG90 (current one is 360 deg continuous). | s5
-- [ ] Measure: anchor PCB thickness, plug size, horn height over the spline, SG90 wire exit, car plate hole spacing; update constants in `cad/anchor-scanner-v2/build_parts.py`, rebuild, rerun `verify_fit.py`. | s5
-- [ ] Print `exports/head_print.stl` (upright) and `exports/bracket_print.stl` (foot down); test the slide-in, plug lock and swing. | s5
-- [ ] Decide with the user whether to commit `cad/`, `.whiteboard/`, `.claude/launch.json`. | s5
-- [ ] Buy a CH340 USB-TTL adapter (or get Makerfabs to clarify first). | ref
-- [ ] With CH340: install CH341 driver, wire anchor (red -> 5V, black -> GND, green anchor TXD -> adapter RXD, yellow anchor RXD -> adapter TXD). | s3
-- [ ] Makerfabs Assistant: `UWB Product -> AOA Series -> Dev Board`, CH340 COM port, 115200; record mode/config used. | s3
-- [ ] Then read raw serial and look for 81-byte `0x2A ... 0x23` frames; if silent, power the tag and retest. | ref
-
-### Medium Priority
-- [ ] Write frame parser for the 81-byte positioning frame. | ref
-- [ ] Heartbeat monitor POC: serial reader + live view (anchor alive, frame rate, checksum state, per-tag distance/angle). | s1
-- [ ] Bring up the tag with the anchor and confirm real distance/angle values.
-- [ ] ESP32 scan logic: sweep the servo, read AoA, turn toward the tag. | s5
-- [ ] Design a 3D-printed tag mount: use Tag Dimensions below, review `cad/tag-mount-v3/README.md` first. | s4
-- [ ] Measure the real tag with calipers: PCB thickness, shield height/footprint, pad size, antenna block. | s4
-- [ ] Wire tag power: 3.3V -> pin 16, GND -> pin 1; confirm red LED (pin 6) solid and green LED (pin 5) flashing. | s4
-- [ ] Check which box (anchor/tag) is marked on each module label. | ref
-
-### Parked Ideas
-- Full positioning/auto-follow demo (the Gen2 kit is built for follow-me robots).
-- Fruit fly connectome as a "roam" behavior (see `ideas\nice to have`, added by omers2008).
 
 ---
 
@@ -143,6 +96,10 @@ Full session-by-session history lives in `.ai-playground/project-status/archive/
 - Do not power the tag from a CH340 3.3V pin (~25mA limit). | ref
 - Never power the SG90 from a 3V3 pin; share ground between servo, anchor and ESP32. | s5
 - Tighten the horn screw before sliding the anchor in: access is straight down the axis through the head. | s5
+- Airlock (company app allowlist) kills KiCad's bundled Python (exit 137); do not try to bypass it. | shlomi.schwartz/2026-12-07-2102
+- Start `kicad-cli` through `/bin/sh`; spawned directly from Python it gets SIGKILL. | shlomi.schwartz/2026-12-07-2102
+- KiCad runs translocated (quarantined app): with the GUI closed, DRC reports `lib_footprint_issues`; ignore that check. | shlomi.schwartz/2026-12-07-2102
+- Table remote rebuild order matters: schematic uuids change each rebuild, so regenerate the board after it; a board rebuild erases tracks. | shlomi.schwartz/2026-12-07-2102
 
 ### Things That Look Wrong But Aren't
 - Binary protocol looks like garbage in a text terminal (~28% printable); judge health by 0x2A ... 0x23 framing. | s1
@@ -164,11 +121,4 @@ Full session-by-session history lives in `.ai-playground/project-status/archive/
 - `.claude/launch.json`: viewer servers `anchor-scanner-v2-viewer` (port 8766) and `anchor-scanner-viewer` (v1, 8765).
 - Shared whiteboard: v1 sketches on top, V2 concept below (front, side, car top, clip top views).
 - `ideas\nice to have`: project ideas list.
-
----
-
-## How to Resume
-1. Open the v2 viewer: preview config `anchor-scanner-v2-viewer`, http://localhost:8766 (Whole car view, servo angle slider).
-2. Ask the user: commit `cad/` etc.? Have they got a 180 deg SG90 and caliper measurements?
-3. With measurements: edit constants in `cad/anchor-scanner-v2/build_parts.py`, then from that folder run `uv run --python 3.12 build_parts.py` and `uv run --python 3.12 verify_fit.py` (expect 23/23), and `uvx ruff check --line-length 100`.
-4. Then print head + bracket and test on the car; anchor serial bring-up still needs a CH340.
+- `hardware/table-remote-pcb/`: table remote shield PCB (README has the parts, pins, measurements, rebuild command).

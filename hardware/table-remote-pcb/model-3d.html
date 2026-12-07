@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שלט השולחן בתלת-ממד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a school hardware project, shown to the people who build it
+   IDEA a maker's exploded assembly sheet: the real parts at true size, pulled apart in layers
+   PICTURE the live 3D model on a cafe table: case, KS5016, our shield, screen, joystick, tag
+   COLOUR white ground and ink; KS5016 header yellow as accent; our soldermask blue as support
+   TYPE Rubik 700 titles, Rubik 400 text (reads Hebrew well)
+   LAYOUT title row, model full width under it, parts table and notes in two columns; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15171a,#ecebe7);--mute:light-dark(#5a5f67,#a5a9af);--line:light-dark(#e4e1db,#2b2f34);--panel:light-dark(#f4f2ee,#1b1e22);--yel:#ffd21f;--blue:#1f5fbf}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 32px;padding-bottom:18px}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:700;text-wrap:balance}
+.lead{margin:0;color:var(--mute);max-width:62ch}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.stage{position:relative}
+.view{position:relative;height:clamp(440px,70vh,780px);background:#d9d1c5;overflow:hidden;touch-action:none}
+.view canvas{display:block;width:100%;height:100%}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#3b3833;font-size:17px}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;background:rgba(18,20,24,.88);color:#fff;font-size:13px;line-height:1.25;padding:5px 9px;border-radius:6px;white-space:nowrap;transition:opacity .25s;opacity:0}
+.bar{position:absolute;inset-inline:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.seg,.slide,.chip{background:rgba(255,255,255,.94);box-shadow:0 1px 3px rgba(0,0,0,.2);border-radius:999px}
+.seg{display:flex;padding:4px}
+.bar button{font:500 15px Rubik,Arial,sans-serif;min-height:44px;padding:0 15px;border:0;border-radius:999px;background:transparent;color:#15171a;cursor:pointer}
+.seg button{min-height:40px}
+.seg button[aria-pressed=true]{background:#15171a;color:#fff}
+.bar .chip{background:rgba(255,255,255,.94)}
+.bar .chip[aria-pressed=true]{background:var(--yel)}
+.bar button:hover{filter:brightness(.95)}
+.bar button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.slide{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:48px;color:#15171a;font-size:14px}
+.slide input{accent-color:#15171a;width:130px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.n{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:var(--panel)}
+td b{display:block;font-weight:500}
+td span{color:var(--mute);font-size:14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+tfoot td{font-weight:700;border-bottom:0}
+.why{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.why li{background:var(--panel);border-radius:10px;padding:12px 14px}
+.why b{display:block;font-weight:500}
+.note{font-size:14px;color:var(--mute);margin:0}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.view{height:420px}.bar{position:static;padding:10px 12px;background:var(--panel)}table{font-size:14px}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header class="band head">
+  <div>
+    <h1>שלט השולחן של DUM-E, בנוי עד הסוף</h1>
+    <p class="lead">מודל בגודל אמיתי: ה-KS5016 שלכם למטה, ה-PCB שאנחנו מתכננים מעליו, המסך, הג'ויסטיק, הכפתורים והטאג, הכל בתוך קייס על שולחן במסעדה.</p>
+  </div>
+  <p class="hint">גוררים כדי לסובב, גלגלת או צביטה לזום</p>
+</header>
+
+<section class="stage" aria-label="מודל תלת-ממד">
+  <div class="view" id="view">
+    <div id="load">טוען את המודל...</div>
+    <div class="labels" id="labels"></div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="מצב הקייס">
+      <button id="s-closed" data-s="closed" aria-pressed="true">סגור</button>
+      <button id="s-open" data-s="open" aria-pressed="false">מכסה פתוח</button>
+      <button id="s-apart" data-s="apart" aria-pressed="false">מפורק</button>
+    </div>
+    <label class="slide" for="exp">פירוק <input id="exp" type="range" min="0" max="100" value="0"></label>
+    <button class="chip" id="zoom">זום על הלוחות</button>
+    <button class="chip" id="home">מבט על השולחן</button>
+    <button class="chip" id="see" aria-pressed="false">קייס שקוף</button>
+    <button class="chip" id="lbl" aria-pressed="true">תוויות</button>
+  </div>
+</section>
+
+<section class="band cols">
+  <div>
+    <h2>מה יש בפנים, מלמעלה למטה</h2>
+    <table>
+      <thead><tr><th>חלק</th><th class="n">הלחמות</th></tr></thead>
+      <tbody id="parts"></tbody>
+      <tfoot><tr><td>סך הכל על ה-PCB שלנו</td><td class="n" id="total"></td></tr></tfoot>
+    </table>
+  </div>
+  <div>
+    <h2>מה זה פותר</h2>
+    <ul class="why">
+      <li><b>אפס חוטים</b>כל חיבור שהיום הוא חוט על הברדבורד הופך לקו נחושת על ה-PCB.</li>
+      <li><b>לא מתנתק</b>הכל מולחם, או נעול בשקע עם פינים. אין ג'מפרים שנשלפים.</li>
+      <li><b>כבל אחד</b>USB-C מאחור, ממטען טלפון רגיל. בלי סוללה ובלי ספק נוסף.</li>
+      <li><b>ה-KS5016 נשאר כמו שהוא</b>לא מלחימים אותו. אפשר לשלוף אותו ולתכנת אותו כרגיל.</li>
+    </ul>
+    <p class="note">המידות של הלוחות והמודולים לקוחות מהדאטהשיטים. הקייס, צורת ה-PCB והמיקום של הרכיבים הם הצעה ראשונה לפני תכנון הלוח. מה שרואים על המסך הוא דוגמה.</p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const PARTS=[
+  {k:'lid',c:'#f1ede6',n:'מכסה הקייס',d:'מודפס בתלת-ממד. חלון למסך, חור לג\'ויסטיק ו-3 חורים לכפתורים.',j:null},
+  {k:'tft',c:'#1d4fa0',n:'מסך 2 אינץ\' (ST7789)',d:'נכנס לשקע של 8 פינים על ה-PCB. הזכוכית יושבת בדיוק מתחת לחלון.',j:8},
+  {k:'joy',c:'#2a2c30',n:'ג\'ויסטיק',d:'נכנס לשקע של 5 פינים. הידית בולטת מהמכסה.',j:5},
+  {k:'btn',c:'#ffd21f',n:'3 כפתורים: BACK, SELECT, ALT',d:'מולחמים ישר ל-PCB. כיפות ארוכות עוברות דרך המכסה.',j:12},
+  {k:'tag',c:'#3a3f4a',n:'טאג UWB',d:'2 חיבורי חשמל ועוד 2 פדים שרק מחזיקים. האנטנה בולטת מעבר לקצה הלוח.',j:4},
+  {k:'shield',c:'#1f5fbf',n:'ה-PCB שלנו (shield)',d:'הלוח שמזמינים. מלמטה יש פינים זכריים שנכנסים לשקעים של ה-KS5016. כולל 2 קבלים ליד הטאג (4 הלחמות).',j:36},
+  {k:'ks',c:'#151515',n:'Keyestudio ESP32 PLUS (KS5016)',d:'הלוח שכבר יש לכם. לא מלחימים, רק מחברים. ה-USB-C שלו נותן חשמל לכל השלט.',j:0},
+  {k:'tray',c:'#e6e1d8',n:'תחתית הקייס',d:'פתח ל-USB-C מאחור, 4 עמודים ל-KS5016 ו-4 עמודים ל-PCB.',j:null}
+];
+document.getElementById('parts').innerHTML=PARTS.map(p=>`<tr data-k="${p.k}"><td><b><i class="sw" style="background:${p.c}"></i>${p.n}</b><span>${p.d}</span></td><td class="n">${p.j===null?'-':p.j}</td></tr>`).join('');
+document.getElementById('total').textContent=PARTS.reduce((s,p)=>s+(p.j||0),0);
+
+const view=document.getElementById('view'),labLayer=document.getElementById('labels'),load=document.getElementById('load');
+if(!window.THREE||!THREE.OrbitControls){load.textContent='לא הצלחתי לטעון את ספריית התלת-ממד. נסו לרענן.';}
+else{
+const T=THREE,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=new T.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+view.prepend(R.domElement);
+const scene=new T.Scene();scene.background=new T.Color('#d9d1c5');scene.fog=new T.Fog('#d9d1c5',900,2000);
+const cam=new T.PerspectiveCamera(35,1,1,5000);
+const ctl=new T.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.maxPolarAngle=1.45;ctl.minDistance=60;ctl.maxDistance=1100;
+scene.add(new T.HemisphereLight('#fff7ec','#806e5a',.75));
+const sun=new T.DirectionalLight('#ffffff',1.05);sun.position.set(-240,460,280);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-280,right:280,top:280,bottom:-280,near:50,far:1400});sun.shadow.bias=-.0004;scene.add(sun);
+
+const M=(c,r=.6,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const mat={ks:M('#151515',.5),yel:M('#f2c21b',.45),black:M('#1b1b1d',.55),gold:M('#d4a63a',.3,.9),silver:M('#c9ccd0',.3,.9),red:M('#d8322b',.5),nylon:M('#eee8da',.5),brass:M('#c49a3c',.35,.8),tftPcb:M('#1d4fa0',.5),glass:M('#0a0c10',.15,.3),joyPcb:M('#1c1c1c',.5),joyBase:M('#3a3d42',.5),cap:M('#2a2c30',.45),capY:M('#ffd21f',.4),tag:M('#20232a',.5),ceramic:M('#e9e4da',.4),blue:M('#1c55ad',.45),plug:M('#2b2d31',.5),cable:M('#26282c',.6),orange:M('#d9822b',.5),sleeve:M('#1d2a55',.5),feet:M('#202022',.9)};
+const caseMat=M('#f1ede6',.55);
+
+function add(p,o){o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function box(p,w,h,d,m,x,y,z){const o=add(p,new T.Mesh(new T.BoxGeometry(w,h,d),m));o.position.set(x,y+h/2,z);return o}
+function cyl(p,r,h,m,x,y,z,r2=r){const o=add(p,new T.Mesh(new T.CylinderGeometry(r,r2,h,32),m));o.position.set(x,y+h/2,z);return o}
+function rr(w,d,r,x=0,y=0,hole=false){const s=hole?new T.Path():new T.Shape(),a=x-w/2,b=y-d/2;
+  s.moveTo(a+r,b);s.lineTo(a+w-r,b);s.quadraticCurveTo(a+w,b,a+w,b+r);s.lineTo(a+w,b+d-r);s.quadraticCurveTo(a+w,b+d,a+w-r,b+d);
+  s.lineTo(a+r,b+d);s.quadraticCurveTo(a,b+d,a,b+d-r);s.lineTo(a,b+r);s.quadraticCurveTo(a,b,a+r,b);return s}
+function circ(x,y,r){const p=new T.Path();p.absarc(x,y,r,0,Math.PI*2,true);return p}
+function ext(p,shape,depth,m,y,bev=0){const g=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:3,curveSegments:28});
+  g.rotateX(-Math.PI/2);const o=add(p,new T.Mesh(g,m));o.position.y=y+bev;return o}
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();return t}
+function topBox(p,w,h,d,side,top,x,y,z){const ms=[side,side,new T.MeshStandardMaterial({map:top,roughness:.5}),side,side,side];
+  const o=add(p,new T.Mesh(new T.BoxGeometry(w,h,d),ms));o.position.set(x,y+h/2,z);return o}
+function pins(p,list,h,y,m=mat.gold,s=.64){const im=new T.InstancedMesh(new T.BoxGeometry(s,h,s),m,list.length),o=new T.Object3D();
+  list.forEach(([x,z],i)=>{o.position.set(x,y+h/2,z);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.castShadow=true;p.add(im);return im}
+function text(g,s,x,y,size,color,align='center',rot=0,weight=700){g.save();g.translate(x,y);g.rotate(rot);g.font=`${weight} ${size}px Rubik,Arial,sans-serif`;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(s,0,0);g.restore()}
+
+/* real sizes in mm, Y up, -Z is the back of the remote */
+const CW=150,CD=96,CR=12,WT=2.4,CH=36,FLOOR=2.4,KSY=7.4,KST=1.6,FH=8.5,SHY=KSY+KST+FH+2.5,SW=140,SD=80,ST=1.6,SHT=SHY+ST,KSB=-44;
+const P=(u,v)=>[v-26.65,u+KSB]; /* Arduino UNO board coords (u along the board from the USB end) -> world x,z */
+const HDR=[{u0:27.94,n:8,v:2.54},{u0:50.8,n:6,v:2.54},{u0:45.72,n:8,v:50.8},{u0:18.8,n:10,v:50.8}];
+const hdrPins=HDR.flatMap(h=>Array.from({length:h.n},(_,i)=>P(h.u0+i*2.54,h.v)));
+const BTN=[[44,14,'BACK'],[53,1,'SELECT'],[62,-12,'ALT']],JOY=[-48,4],TFTX=4,TFTZ=-2,TAG=[52,-33.5];
+const J1=Array.from({length:8},(_,i)=>[TFTX+27.5,TFTZ-8.89+i*2.54]),J2=Array.from({length:5},(_,i)=>[JOY[0]-5.08+i*2.54,-13]);
+
+const root=new T.Group();root.position.y=1.5;scene.add(root);
+const G=k=>{const g=new T.Group();root.add(g);return g};
+const gTray=G(),gKS=G(),gShield=G(),gTFT=G(),gJoy=G(),gCaps=G(),gCable=G(),lidPivot=G(),gLid=new T.Group();
+lidPivot.add(gLid);gLid.position.set(0,-CH,CD/2);
+
+/* table and a coffee cup for scale */
+const wood=tex(1024,640,(g,w,h)=>{g.fillStyle='#b48656';g.fillRect(0,0,w,h);let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<900;i++){const y=rnd()*h;g.strokeStyle=`rgba(${rnd()<.5?'90,55,25':'230,190,140'},${.05+rnd()*.12})`;g.lineWidth=1+rnd()*2;g.beginPath();g.moveTo(0,y);
+    for(let x=0;x<=w;x+=64)g.lineTo(x,y+Math.sin(x/90+i)*3);g.stroke()}
+  g.fillStyle='rgba(60,35,15,.35)';for(let y=0;y<h;y+=160)g.fillRect(0,y,w,3)});
+const tableTop=new T.Mesh(new T.BoxGeometry(1500,30,950),[M('#8f6640'),M('#8f6640'),new T.MeshStandardMaterial({map:wood,roughness:.7}),M('#8f6640'),M('#8f6640'),M('#8f6640')]);
+tableTop.position.y=-15;tableTop.receiveShadow=true;scene.add(tableTop);
+const cup=new T.Group();cup.position.set(-230,0,-110);scene.add(cup);
+const ceramic=M('#f7f5f0',.25);
+cyl(cup,74,6,ceramic,0,0,0,62);
+const body=add(cup,new T.Mesh(new T.CylinderGeometry(42,34,88,48,1,true),ceramic));body.position.y=50;body.material.side=T.DoubleSide;
+cyl(cup,34,2,ceramic,0,6,0);cyl(cup,40,1,M('#4a2c17',.3),0,80,0);
+const handle=add(cup,new T.Mesh(new T.TorusGeometry(18,5,14,40,Math.PI),ceramic));handle.position.set(-40,52,0);handle.rotation.z=Math.PI/2;
+
+/* case tray */
+ext(gTray,rr(CW,CD,CR),FLOOR,caseMat,0);
+const wall=rr(CW,CD,CR);wall.holes.push(rr(CW-2*WT,CD-2*WT,CR-WT,0,0,true));ext(gTray,wall,CH-FLOOR,caseMat,FLOOR);
+[[-60,-36],[60,-36],[-60,36],[60,36]].forEach(([x,z])=>cyl(gTray,6,1.5,mat.feet,x,-1.5,z));
+[[13.97,2.54],[15.24,50.8],[66.04,7.62],[66.04,35.56]].forEach(([u,v])=>{const [x,z]=P(u,v);cyl(gTray,2.6,KSY-FLOOR,mat.brass,x,FLOOR,z)});
+[[-65,-35],[65,-35],[-65,35],[65,35]].forEach(([x,z])=>cyl(gTray,2.6,SHY-FLOOR,mat.brass,x,FLOOR,z));
+const usbX=P(2.4,38)[0];box(gTray,11,6,.4,mat.black,usbX,KSY+KST-1,-CD/2-.15);
+
+/* KS5016 */
+const ksTex=tex(533,686,(g,w,h)=>{g.fillStyle='#141414';g.fillRect(0,0,w,h);g.strokeStyle='#e8e8e8';g.lineWidth=3;g.strokeRect(6,6,w-12,h-12);
+  text(g,'keyestudio',380,500,34,'#f0f0f0','center',Math.PI/2);text(g,'ESP32 PLUS',330,520,26,'#ffd21f','center',Math.PI/2);
+  text(g,'KS5016',60,470,22,'#e8e8e8','center',Math.PI/2,500);text(g,'POWER',60,300,20,'#e8e8e8','center',Math.PI/2,500);text(g,'DIGITAL',470,240,20,'#e8e8e8','center',Math.PI/2,500)});
+const [kx,kz]=P(34.3,26.65);topBox(gKS,53.3,KST,68.6,mat.ks,ksTex,kx,KSY,kz);
+const ksTop=KSY+KST;
+HDR.forEach(h=>{const [x,z]=P(h.u0+(h.n-1)*1.27,h.v);box(gKS,2.54,FH,h.n*2.54,mat.yel,x,ksTop,z);box(gShield,2.54,2.5,h.n*2.54,mat.black,x,SHY-2.5,z)});
+pins(gKS,hdrPins,.2,ksTop+FH,mat.black,1);
+[[47,mat.yel],[44.46,mat.red],[41.92,mat.black]].forEach(([v,m])=>{[[18.8,10],[45.72,8]].forEach(([u0,n])=>{const [x,z]=P(u0+(n-1)*1.27,v);box(gKS,2.4,2.5,n*2.54,m,x,ksTop,z)});
+  pins(gKS,[...Array(10)].map((_,i)=>P(18.8+i*2.54,v)).concat([...Array(8)].map((_,i)=>P(45.72+i*2.54,v))),6,ksTop+2.5)});
+[[30,mat.black],[32.54,mat.red],[35.08,mat.yel]].forEach(([u,m])=>{const [x,z]=P(u,19.12);box(gKS,15.24,2.5,2.4,m,x,ksTop,z);pins(gKS,[...Array(6)].map((_,i)=>P(u,12.77+i*2.54)),6,ksTop+2.5)});
+{const [x,z]=P(54.25,22);box(gKS,18,.8,25.5,mat.black,x,ksTop,z);const [cx,cz]=P(50.5,22);box(gKS,15.8,2.6,17,mat.silver,cx,ksTop+.8,cz);
+  [63,65].forEach(u=>{const [ax,az]=P(u,22);box(gKS,14,.06,.6,mat.gold,ax,ksTop+.8,az)})}
+{const [x,z]=P(2.4,38);box(gKS,8.9,3.2,7.3,mat.silver,x,ksTop,z);box(gKS,7,1.2,.2,mat.black,x,ksTop+1,z-3.75)}
+{const [x,z]=P(5.5,7.6);box(gKS,9,11,13.5,mat.yel,x,ksTop,z);const hole=add(gKS,new T.Mesh(new T.CylinderGeometry(3,3,.4,24),mat.black));hole.rotation.x=Math.PI/2;hole.position.set(x,ksTop+6,z-6.85)}
+{const [x,z]=P(8,47);box(gKS,6,3.5,6,mat.black,x,ksTop,z);cyl(gKS,1.8,1,mat.red,x,ksTop+3.5,z)}
+[[14,30,10,4],[20,16,5,5],[9,20,6,6]].forEach(([u,v,a,b])=>{const [x,z]=P(u,v);box(gKS,b,1.4,a,mat.black,x,ksTop,z)});
+
+/* our shield PCB, drawn with its silkscreen and copper */
+const shTex=tex(1400,800,(g,w,h)=>{const X=x=>(x+70)*10,Z=z=>(z+40)*10;
+  g.fillStyle='#1c55ad';g.fillRect(0,0,w,h);
+  const trace=(pts,wd=6)=>{g.strokeStyle='#3a77d6';g.lineWidth=wd;g.lineJoin='round';g.beginPath();pts.forEach(([x,z],i)=>i?g.lineTo(X(x),Z(z)):g.moveTo(X(x),Z(z)));g.stroke()};
+  const via=(x,z)=>{g.fillStyle='#d4a63a';g.beginPath();g.arc(X(x),Z(z),9,0,7);g.fill();g.fillStyle='#0b1a33';g.beginPath();g.arc(X(x),Z(z),4,0,7);g.fill()};
+  const dig=u=>[24.15,u+KSB],ana=u=>[-24.11,u+KSB];
+  [[28.96,26,2],[34.04,25,3],[55.88,28,4],[58.42,29,5]].forEach(([u,lane,pin])=>{const [x,z]=dig(u);trace([[x,z],[lane,z],[lane,J1[pin][1]],J1[pin]])});
+  {const [x,z]=dig(48.26);trace([[x,z],[x+2,z]]);via(x+2,z);trace([[J1[6][0]-2,J1[6][1]],J1[6]]);via(J1[6][0]-2,J1[6][1])}
+  {const [x,z]=ana(58.42);trace([[x,z],[J2[0][0],z],J2[0]])}{const [x,z]=ana(55.88);trace([[x,z],[J2[1][0],z],J2[1]])}
+  {const [x,z]=ana(35.56);trace([[x,z],[J2[3][0],z],J2[3]],12)}
+  [[41.66,0],[39.12,1],[45.72,2]].forEach(([u,b])=>{const [x,z]=dig(u);trace([[x,z],[x+2.5,z]]);via(x+2.5,z);const [bx,bz]=BTN[b];trace([[bx-3.25,bz-2.25],[bx-6,bz-2.25]]);via(bx-6,bz-2.25)});
+  [J2[4],J1[0],J1[1],J1[7]].forEach(([x,z])=>{trace([[x,z],[x,z+3]],10);via(x,z+3)});
+  g.fillStyle='#d4a63a';const pad=(x,z,r=8)=>{g.beginPath();g.arc(X(x),Z(z),r,0,7);g.fill()};
+  hdrPins.concat(J1,J2).forEach(([x,z])=>pad(x,z));
+  BTN.forEach(([bx,bz])=>[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>pad(bx+a*3.25,bz+b*2.25,9)));
+  [[TAG[0]-6.5,-24],[TAG[0]+6.5,-24],[TAG[0]-6.5,-32.9],[TAG[0]+6.5,-32.9]].forEach(([x,z])=>g.fillRect(X(x)-12,Z(z)-5,24,10));
+  [[-65,-35],[65,-35],[-65,35],[65,35]].forEach(([x,z])=>{g.strokeStyle='#f2f2f2';g.lineWidth=4;g.beginPath();g.arc(X(x),Z(z),32,0,7);g.stroke();g.fillStyle='#0b1a33';g.beginPath();g.arc(X(x),Z(z),17,0,7);g.fill()});
+  g.setLineDash([14,10]);g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.strokeRect(X(-26.65),Z(KSB),533,686);g.setLineDash([]);
+  g.strokeStyle='#f2f2f2';g.lineWidth=3;g.strokeRect(X(TAG[0]-6.5),Z(-40),130,180);BTN.forEach(([bx,bz])=>g.strokeRect(X(bx-3.5),Z(bz-3.5),70,70));
+  const W='#f2f2f2';text(g,'DUM-E TABLE REMOTE v1',X(0),Z(34),34,W);text(g,'U1 KS5016 (below)',X(-10),Z(20),22,'rgba(255,255,255,.8)','center',0,500);
+  text(g,'J1 TFT',X(J1[0][0]),Z(-14),20,W);text(g,'J2 JOY',X(JOY[0]),Z(-17),20,W);
+  BTN.forEach(([bx,bz,n],i)=>text(g,`SW${i+1} ${n}`,X(bx),Z(bz+6.5),18,W));
+  text(g,'U2 UWB TAG',X(TAG[0]),Z(-19),20,W);text(g,'ANTENNA OUT',X(TAG[0]),Z(-38.6),14,W);text(g,'C1',X(36.5),Z(-36),16,W);text(g,'C2',X(36.5),Z(-27),16,W)});
+topBox(gShield,SW,ST,SD,mat.blue,shTex,0,SHY,0);
+box(gShield,2.54,8.5,20.32,mat.black,J1[0][0],SHT,TFTZ);
+box(gShield,12.7,6,2.54,mat.black,JOY[0],SHT,-13);
+BTN.forEach(([x,z])=>{box(gShield,6,3.5,6,mat.black,x,SHT,z);cyl(gShield,1.75,2,mat.joyBase,x,SHT+3.5,z)});
+{const [x,z]=TAG;box(gShield,13,.8,23,mat.tag,x,SHT,z+1.5-1.5);box(gShield,10,2,11,mat.silver,x,SHT+.8,z+5);box(gShield,3,1.2,7,mat.ceramic,x,SHT+.8,z-8);
+  pins(gShield,[[x-6.5,-24],[x+6.5,-24],[x-6.5,-32.9],[x+6.5,-32.9]],.9,SHT,mat.silver,1.4)}
+cyl(gShield,2.5,11,mat.sleeve,40,SHT,-36);cyl(gShield,2.5,.4,mat.silver,40,SHT+11,-36);
+{const d=add(gShield,new T.Mesh(new T.CylinderGeometry(2.6,2.6,1.4,24),mat.orange));d.rotation.x=Math.PI/2;d.position.set(40,SHT+4.5,-27);pins(gShield,[[38.8,-27],[41.2,-27]],2.2,SHT,mat.silver,.5)}
+
+/* screen module on its socket */
+const tftY=SHT+8.5+2.5;
+box(gTFT,2.54,2.5,20.32,mat.black,J1[0][0],SHT+8.5,TFTZ);
+topBox(gTFT,60,1.6,36,mat.tftPcb,tex(600,360,(g,w,h)=>{g.fillStyle='#1d4fa0';g.fillRect(0,0,w,h);['GND','VCC','SCL','SDA','RES','DC','CS','BLK'].forEach((s,i)=>text(g,s,555,70+i*25.4,13,'#fff','right',0,500))}),TFTX,tftY,TFTZ);
+box(gTFT,46,1.8,34,mat.glass,TFTX-4,tftY+1.6,TFTZ);
+const ui=tex(816,612,(g,w,h)=>{g.fillStyle='#0b1220';g.fillRect(0,0,w,h);g.fillStyle='#16223a';g.fillRect(0,0,w,84);
+  text(g,'UWB TAG VIEW',28,44,40,'#ffffff','left');text(g,'TABLE 1',w-28,44,34,'#ffd21f','right');
+  const cx=260,cy=350;g.strokeStyle='rgba(120,170,255,.35)';g.lineWidth=3;[70,140,210].forEach(r=>{g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()});
+  g.beginPath();g.moveTo(cx,cy-230);g.lineTo(cx,cy+230);g.moveTo(cx-230,cy);g.lineTo(cx+230,cy);g.stroke();
+  const a=-12*Math.PI/180,rx=cx+Math.sin(a)*170,ry=cy-Math.cos(a)*170;g.strokeStyle='#ffd21f';g.lineWidth=6;g.beginPath();g.moveTo(cx,cy);g.lineTo(rx,ry);g.stroke();
+  g.fillStyle='#ffd21f';g.beginPath();g.arc(rx,ry,18,0,7);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(cx,cy,10,0,7);g.fill();
+  text(g,'ROBOT',530,190,34,'#8ea3c4','left',0,500);text(g,'2.41 m',530,270,92,'#ffffff','left');text(g,'-12 deg',530,370,52,'#ffd21f','left');text(g,'SELECT: call',530,470,32,'#8ea3c4','left',0,500)});
+const scr=new T.Mesh(new T.PlaneGeometry(40.8,30.6),new T.MeshBasicMaterial({map:ui,toneMapped:false}));scr.rotation.x=-Math.PI/2;scr.position.set(TFTX-4,tftY+3.42,TFTZ);gTFT.add(scr);
+box(gTFT,6,.3,14,mat.orange,TFTX+21.5,tftY+1.6,TFTZ);
+[[-13],[9]].forEach(([dz])=>cyl(gTFT,2,tftY-SHT,mat.nylon,TFTX-26,SHT,TFTZ+dz));
+
+/* joystick module on its socket */
+const joyY=SHT+6+2.5;
+box(gJoy,12.7,2.5,2.54,mat.black,JOY[0],SHT+6,-13);
+box(gJoy,26,1.6,34,mat.joyPcb,JOY[0],joyY,2);
+[[-10],[10]].forEach(([dx])=>cyl(gJoy,2,joyY-SHT,mat.nylon,JOY[0]+dx,SHT,15));
+box(gJoy,16,11,16,mat.joyBase,JOY[0],joyY+1.6,JOY[1]);box(gJoy,4,8,9,mat.blue,JOY[0]-10,joyY+1.6,JOY[1]);box(gJoy,9,8,4,mat.blue,JOY[0],joyY+1.6,JOY[1]-10);
+const dome=add(gJoy,new T.Mesh(new T.SphereGeometry(8,24,12,0,Math.PI*2,0,Math.PI/2),mat.joyBase));dome.position.set(JOY[0],joyY+12.6,JOY[1]);
+cyl(gJoy,2.2,8,mat.cap,JOY[0],joyY+18,JOY[1]);cyl(gJoy,12,5,mat.cap,JOY[0],joyY+25,JOY[1],11);
+const thumb=add(gJoy,new T.Mesh(new T.SphereGeometry(12,28,10,0,Math.PI*2,0,Math.PI/2),mat.cap));thumb.scale.y=.3;thumb.position.set(JOY[0],joyY+30,JOY[1]);
+
+/* button caps, captive under the lid */
+BTN.forEach(([x,z,n])=>{const m=n==='SELECT'?mat.capY:mat.cap;cyl(gCaps,7,2,m,x,SHT+5.5,z);cyl(gCaps,5.2,CH+4.5-(SHT+7.5),m,x,SHT+7.5,z)});
+
+/* lid with its holes and printed marks */
+const lidShape=rr(CW,CD,CR);lidShape.holes.push(rr(44,32,2.5,TFTX-4,-TFTZ,true),circ(JOY[0],-JOY[1],13),...BTN.map(([x,z])=>circ(x,-z,6.6)));
+ext(gLid,lidShape,1.2,caseMat,CH,.9);
+const marks=tex(1200,768,(g)=>{const X=x=>(x+75)*8,Z=z=>(z+48)*8,c='#8f8a80';text(g,'DUM-E',X(JOY[0]),Z(32),64,c);text(g,'TABLE 1',X(TFTX-4),Z(26),36,c);
+  BTN.forEach(([x,z,n])=>text(g,n,X(x),Z(z+10.5),24,c,'center',0,500))});
+const markPlane=new T.Mesh(new T.PlaneGeometry(CW,CD),new T.MeshStandardMaterial({map:marks,transparent:true,alphaTest:.3,roughness:.6}));
+markPlane.rotation.x=-Math.PI/2;markPlane.position.y=CH+3.05;gLid.add(markPlane);
+
+/* USB-C cable to the charger */
+box(gCable,12,7,20,mat.plug,usbX,KSY+KST-2.4,-CD/2-10.3);
+const curve=new T.CatmullRomCurve3([[usbX,KSY+KST+1.1,-CD/2-20],[usbX+4,6,-78],[usbX+30,.4,-105],[usbX+110,.4,-120],[usbX+260,.4,-150],[usbX+420,.4,-230]].map(a=>new T.Vector3(...a)));
+add(gCable,new T.Mesh(new T.TubeGeometry(curve,80,1.8,10),mat.cable));
+
+/* labels */
+const LABELS=[[gLid,[30,CH+3,-20],'מכסה הקייס',0],[gTray,[-62,CH,44],'תחתית הקייס',1],[gKS,[-16,ksTop+3,18],'KS5016 (הלוח שלכם)',1],[gKS,[usbX,ksTop+3.2,-41.6],'USB-C: חשמל',1],
+  [gShield,[62,SHT,34],'ה-PCB שלנו',0],[gTFT,[TFTX-4,tftY+3.4,TFTZ],'מסך 2 אינץ\'',0],[gJoy,[JOY[0],joyY+32,JOY[1]],'ג\'ויסטיק',0],[gCaps,[53,CH+4.5,1],'3 כפתורים',0],[gShield,[TAG[0],SHT+3,-38],'טאג UWB',0]]
+  .map(([grp,pos,s,deep])=>{const a=new T.Object3D();a.position.set(...pos);grp.add(a);const el=document.createElement('div');el.className='lab';el.textContent=s;labLayer.appendChild(el);return{a,el,deep}});
+
+/* states, camera moves and controls */
+const PRE={closed:{lift:0,tilt:0,exp:0},open:{lift:0,tilt:1,exp:0},apart:{lift:1,tilt:0,exp:1}};
+const DELTA={tray:0,ks:28,shield:62,tft:92,joy:92,btn:112,tag:62,lid:150};
+const cur={...PRE.closed},goal={...PRE.closed};let showLabels=true,fly=null;
+const segBtns=[...document.querySelectorAll('.seg button')],slider=document.getElementById('exp');
+function setState(s){Object.assign(goal,PRE[s]);segBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))}
+function flyTo(tgt,pos){fly={t:0,p0:cam.position.clone(),t0:ctl.target.clone(),p1:new T.Vector3(...pos),t1:new T.Vector3(...tgt)};if(calm)fly.t=1}
+function flyNear(tgt,dist){const dir=cam.position.clone().sub(ctl.target).normalize();dir.y=Math.max(dir.y,.45);dir.normalize();flyTo(tgt,[tgt[0]+dir.x*dist,tgt[1]+dir.y*dist,tgt[2]+dir.z*dist])}
+const HOME={t:[-45,22,-30],p:[160,200,330]};
+cam.position.set(...HOME.p);ctl.target.set(...HOME.t);
+segBtns.forEach(b=>b.addEventListener('click',()=>setState(b.dataset.s)));
+slider.addEventListener('input',()=>{const v=slider.value/100;Object.assign(goal,{lift:v,tilt:0,exp:v});segBtns.forEach(b=>b.setAttribute('aria-pressed',(v===0&&b.dataset.s==='closed')||(v===1&&b.dataset.s==='apart')))});
+document.getElementById('zoom').addEventListener('click',()=>{setState('apart');flyNear([0,72,-6],340)});
+document.getElementById('home').addEventListener('click',()=>flyTo(HOME.t,HOME.p));
+const toggle=(id,fn)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)})};
+toggle('see',on=>{caseMat.transparent=on;caseMat.opacity=on?.28:1;caseMat.depthWrite=!on;caseMat.needsUpdate=true});
+toggle('lbl',on=>{showLabels=on});
+const FOCUS={lid:[0,CH+3,0],tft:[TFTX,tftY,TFTZ],joy:[JOY[0],joyY+10,JOY[1]],btn:[53,CH,1],tag:[TAG[0],SHT,TAG[1]],shield:[0,SHT,0],ks:[0,ksTop,-10],tray:[0,10,0]};
+const DIST={lid:280,tft:150,joy:150,btn:150,tag:110,shield:230,ks:190,tray:280};
+document.getElementById('parts').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const k=tr.dataset.k;
+  document.querySelectorAll('#parts tr').forEach(r=>r.classList.toggle('on',r===tr));setState('apart');const f=FOCUS[k];
+  flyNear([f[0],f[1]+DELTA[k]+1.5,f[2]],DIST[k]);view.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})});
+
+const v3=new T.Vector3();
+function placeLabels(){const w=view.clientWidth,h=view.clientHeight,on=showLabels&&(cur.exp>.5||cur.tilt>.5);
+  LABELS.forEach(L=>{const vis=on&&(!L.deep||cur.exp>.5);L.a.getWorldPosition(v3);v3.project(cam);
+    const ok=vis&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;L.el.style.opacity=ok?1:0;
+    if(ok)L.el.style.transform=`translate(${(v3.x+1)/2*w}px,${(1-v3.y)/2*h}px) translate(-50%,calc(-100% - 6px))`})}
+function apply(){gKS.position.y=cur.exp*DELTA.ks;gShield.position.y=cur.exp*DELTA.shield;gTFT.position.y=gJoy.position.y=cur.exp*DELTA.tft;gCaps.position.y=cur.exp*DELTA.btn;
+  lidPivot.position.set(0,CH+cur.lift*DELTA.lid,-CD/2);lidPivot.rotation.x=-cur.tilt*1.95;gCable.visible=cur.exp<.02}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const k=calm?1:Math.min(1,dt*4.5);
+  for(const key in cur)cur[key]+=(goal[key]-cur[key])*k;apply();
+  if(document.activeElement!==slider)slider.value=Math.round(cur.exp*100);
+  if(fly){fly.t=Math.min(1,fly.t+dt/1.1);const e=ease(fly.t);cam.position.lerpVectors(fly.p0,fly.p1,e);ctl.target.lerpVectors(fly.t0,fly.t1,e);if(fly.t>=1)fly=null}
+  ctl.update();R.render(scene,cam);placeLabels();requestAnimationFrame(frame)}
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(view);
+load.remove();requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>

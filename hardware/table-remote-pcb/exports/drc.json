@@ -1,0 +1,1137 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-07T20:50:28",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "No pad found for pin 3 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 4 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 5 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 6 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 2 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 7 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 8 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 9 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 10 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 14 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 15 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 12 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 11 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "No pad found for pin 13 in schematic",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 202.0,
+                        "y": 70.0
+                    },
+                    "uuid": "5cef4361-d50f-479a-8508-ed47cfdb061b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "table-remote.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 4 [+3V3] of J2",
+                    "pos": {
+                        "x": 97.44,
+                        "y": 99.55
+                    },
+                    "uuid": "2adfa0b3-d607-426e-ba91-68cb3b781f79"
+                },
+                {
+                    "description": "PTH pad 4 [+3V3] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 105.56
+                    },
+                    "uuid": "efc24136-3743-4196-82aa-c6cf990fa8a6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 4 [+3V3] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 105.56
+                    },
+                    "uuid": "efc24136-3743-4196-82aa-c6cf990fa8a6"
+                },
+                {
+                    "description": "PTH pad 2 [+3V3] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 99.4
+                    },
+                    "uuid": "2d4da198-41b9-4b48-bd1c-a6dccc0cf33b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 8 [+3V3] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 114.64
+                    },
+                    "uuid": "ab781454-cbaa-4abd-be01-8fe785c8b74f"
+                },
+                {
+                    "description": "PTH pad 2 [+3V3] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 99.4
+                    },
+                    "uuid": "2d4da198-41b9-4b48-bd1c-a6dccc0cf33b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [+3V3] of C2",
+                    "pos": {
+                        "x": 193.5,
+                        "y": 91.0
+                    },
+                    "uuid": "36b14080-6f25-49d8-815a-43c4c232c0d8"
+                },
+                {
+                    "description": "PTH pad 1 [+3V3] of C1",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 97.0
+                    },
+                    "uuid": "0ef6b3ef-ae11-4f3b-8c3f-23dd8a569a65"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [+3V3] of C2",
+                    "pos": {
+                        "x": 193.5,
+                        "y": 91.0
+                    },
+                    "uuid": "36b14080-6f25-49d8-815a-43c4c232c0d8"
+                },
+                {
+                    "description": "Pad 16 [+3V3] of U2 on F.Cu",
+                    "pos": {
+                        "x": 215.3,
+                        "y": 82.11
+                    },
+                    "uuid": "fe9468a9-a657-4e13-aaf3-dd2395279928"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [+3V3] of C2",
+                    "pos": {
+                        "x": 193.5,
+                        "y": 91.0
+                    },
+                    "uuid": "36b14080-6f25-49d8-815a-43c4c232c0d8"
+                },
+                {
+                    "description": "PTH pad 2 [+3V3] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 99.4
+                    },
+                    "uuid": "2d4da198-41b9-4b48-bd1c-a6dccc0cf33b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 6 [GND] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 110.64
+                    },
+                    "uuid": "fb283588-1a1d-4268-ac3f-963688c42626"
+                },
+                {
+                    "description": "PTH pad 5 [GND] of J2",
+                    "pos": {
+                        "x": 99.98,
+                        "y": 99.55
+                    },
+                    "uuid": "5d58a9c1-ab74-431c-b394-fef92c6a3a77"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 7 [GND] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 113.18
+                    },
+                    "uuid": "647ebd0d-b00f-45aa-b56a-5f27f528143b"
+                },
+                {
+                    "description": "PTH pad 6 [GND] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 110.64
+                    },
+                    "uuid": "fb283588-1a1d-4268-ac3f-963688c42626"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 29 [GND] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 96.42
+                    },
+                    "uuid": "80f6a2ea-7009-4867-a314-94d7bc6c1ed3"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 96.86
+                    },
+                    "uuid": "bfb194b6-8cd0-4944-8808-620d0d02c57a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 29 [GND] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 96.42
+                    },
+                    "uuid": "80f6a2ea-7009-4867-a314-94d7bc6c1ed3"
+                },
+                {
+                    "description": "PTH pad 6 [GND] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 110.64
+                    },
+                    "uuid": "fb283588-1a1d-4268-ac3f-963688c42626"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 132.5
+                    },
+                    "uuid": "8f085e3a-aafe-4bd0-97be-342a3e9c3658"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of SW1",
+                    "pos": {
+                        "x": 187.75,
+                        "y": 132.5
+                    },
+                    "uuid": "7a90c854-6ac3-40f8-820c-8358b894d279"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of SW1",
+                    "pos": {
+                        "x": 187.75,
+                        "y": 132.5
+                    },
+                    "uuid": "7a90c854-6ac3-40f8-820c-8358b894d279"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 119.0
+                    },
+                    "uuid": "1548998e-1f0e-49e7-a470-f63c17b39ede"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 119.0
+                    },
+                    "uuid": "1548998e-1f0e-49e7-a470-f63c17b39ede"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of SW2",
+                    "pos": {
+                        "x": 201.25,
+                        "y": 119.0
+                    },
+                    "uuid": "3574ee38-19a3-4545-9661-92867e5dc035"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of C1",
+                    "pos": {
+                        "x": 197.0,
+                        "y": 97.0
+                    },
+                    "uuid": "987ff4e3-26c2-44dc-bc6a-f19035071141"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of C2",
+                    "pos": {
+                        "x": 198.5,
+                        "y": 91.0
+                    },
+                    "uuid": "2f6ebc78-affe-4a09-9075-5fd06e7ce363"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of C1",
+                    "pos": {
+                        "x": 197.0,
+                        "y": 97.0
+                    },
+                    "uuid": "987ff4e3-26c2-44dc-bc6a-f19035071141"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 105.5
+                    },
+                    "uuid": "0b6b0b40-8cdf-411f-8d80-0c31563bec27"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of C1",
+                    "pos": {
+                        "x": 197.0,
+                        "y": 97.0
+                    },
+                    "uuid": "987ff4e3-26c2-44dc-bc6a-f19035071141"
+                },
+                {
+                    "description": "PTH pad 1 [GND] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 96.86
+                    },
+                    "uuid": "bfb194b6-8cd0-4944-8808-620d0d02c57a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of C2",
+                    "pos": {
+                        "x": 198.5,
+                        "y": 91.0
+                    },
+                    "uuid": "2f6ebc78-affe-4a09-9075-5fd06e7ce363"
+                },
+                {
+                    "description": "Pad 1 [GND] of U2 on F.Cu",
+                    "pos": {
+                        "x": 201.7,
+                        "y": 82.11
+                    },
+                    "uuid": "2aac5cde-fde8-4d76-9c95-895637f2d917"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 105.5
+                    },
+                    "uuid": "0b6b0b40-8cdf-411f-8d80-0c31563bec27"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of SW2",
+                    "pos": {
+                        "x": 201.25,
+                        "y": 119.0
+                    },
+                    "uuid": "3574ee38-19a3-4545-9661-92867e5dc035"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [GND] of SW3",
+                    "pos": {
+                        "x": 214.75,
+                        "y": 105.5
+                    },
+                    "uuid": "fde7b6e9-0e68-460a-9c5d-96eb0ee99a22"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 105.5
+                    },
+                    "uuid": "0b6b0b40-8cdf-411f-8d80-0c31563bec27"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 24 [/BTN_SELECT] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 109.12
+                    },
+                    "uuid": "84246fb3-212f-45fe-899b-a75ebf39cd96"
+                },
+                {
+                    "description": "PTH pad 1 [/BTN_SELECT] of SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "b1fcba16-9d4b-4ff4-9c22-53241e7ede4a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/BTN_SELECT] of SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "b1fcba16-9d4b-4ff4-9c22-53241e7ede4a"
+                },
+                {
+                    "description": "PTH pad 1 [/BTN_SELECT] of SW2",
+                    "pos": {
+                        "x": 201.25,
+                        "y": 114.0
+                    },
+                    "uuid": "1774344b-1d0c-45ce-a91b-0c87c7332d6e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/BTN_ALT] of SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 100.5
+                    },
+                    "uuid": "b002d5a3-a989-4801-9217-a27d738e3b64"
+                },
+                {
+                    "description": "PTH pad 22 [/BTN_ALT] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 115.72
+                    },
+                    "uuid": "031788f2-853f-4ba5-92e4-1bd2f414b36b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/BTN_ALT] of SW3",
+                    "pos": {
+                        "x": 214.75,
+                        "y": 100.5
+                    },
+                    "uuid": "0eb8bcb9-3022-4cbc-87c9-c07b7ecc82d7"
+                },
+                {
+                    "description": "PTH pad 1 [/BTN_ALT] of SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 100.5
+                    },
+                    "uuid": "b002d5a3-a989-4801-9217-a27d738e3b64"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 2 [/JOY_X] of J2",
+                    "pos": {
+                        "x": 92.36,
+                        "y": 99.55
+                    },
+                    "uuid": "280fde47-7e33-471d-be6c-e6ceec50333e"
+                },
+                {
+                    "description": "PTH pad 11 [/JOY_X] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 125.88
+                    },
+                    "uuid": "7d05513a-adfb-4b5d-a054-4ff216bf0ae9"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/JOY_Y] of J2",
+                    "pos": {
+                        "x": 89.82,
+                        "y": 99.55
+                    },
+                    "uuid": "2ecdfdb7-fc41-42e5-a1ed-1887f0ae1c95"
+                },
+                {
+                    "description": "PTH pad 12 [/JOY_Y] of U1",
+                    "pos": {
+                        "x": 116.89,
+                        "y": 128.42
+                    },
+                    "uuid": "2f29e0b1-1952-47fe-8008-1d2ad5224c9c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 17 [/TFT_DC] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 128.42
+                    },
+                    "uuid": "649c112c-dd74-47f1-a9cd-c6e4d17e1ba9"
+                },
+                {
+                    "description": "PTH pad 6 [/TFT_DC] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 109.56
+                    },
+                    "uuid": "3957ac91-70c1-405c-90c2-64d54d3ede97"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 18 [/TFT_RST] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 125.88
+                    },
+                    "uuid": "b8824bd5-2158-4bc1-968e-d8bb913ad652"
+                },
+                {
+                    "description": "PTH pad 5 [/TFT_RST] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 107.02
+                    },
+                    "uuid": "f8a5da70-8df7-456e-8d17-348682f413eb"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 21 [/TFT_CS] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 118.26
+                    },
+                    "uuid": "582e1756-14ff-43c5-96f3-97821363e253"
+                },
+                {
+                    "description": "PTH pad 7 [/TFT_CS] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 112.1
+                    },
+                    "uuid": "b9865fee-0ccb-4579-b170-3783aed0ff47"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 23 [/BTN_BACK] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 111.66
+                    },
+                    "uuid": "9c0bbca8-db8a-4992-bda4-a171250eec97"
+                },
+                {
+                    "description": "PTH pad 1 [/BTN_BACK] of SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 127.5
+                    },
+                    "uuid": "96b9fc47-3ef7-4ae2-967d-baa9c2ee6ad8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 1 [/BTN_BACK] of SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 127.5
+                    },
+                    "uuid": "96b9fc47-3ef7-4ae2-967d-baa9c2ee6ad8"
+                },
+                {
+                    "description": "PTH pad 1 [/BTN_BACK] of SW1",
+                    "pos": {
+                        "x": 187.75,
+                        "y": 127.5
+                    },
+                    "uuid": "fcc9055d-1a47-478f-bcfa-6519aaefb51a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 26 [/TFT_SDA] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 104.04
+                    },
+                    "uuid": "06f61f98-2902-4e83-94cd-b92363c17545"
+                },
+                {
+                    "description": "PTH pad 4 [/TFT_SDA] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 104.48
+                    },
+                    "uuid": "b44074ed-d945-478c-9acf-beb15f217b34"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "PTH pad 28 [/TFT_SCL] of U1",
+                    "pos": {
+                        "x": 165.15,
+                        "y": 98.96
+                    },
+                    "uuid": "cf6c7c7f-ce2e-45d6-ac11-517eff168257"
+                },
+                {
+                    "description": "PTH pad 3 [/TFT_SCL] of J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 101.94
+                    },
+                    "uuid": "581ceaa3-8b40-49d5-8d8a-18c4a06062e2"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "153689cb-6ac4-45ce-937f-e3c4ab081242"
+                },
+                {
+                    "description": "Footprint SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 100.5
+                    },
+                    "uuid": "25f01ad0-406a-4a35-ab4f-0df7805e2ed3"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "Courtyards overlap",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "153689cb-6ac4-45ce-937f-e3c4ab081242"
+                },
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 127.5
+                    },
+                    "uuid": "4d8e0133-c700-4542-8a15-ed28f8ffa2ea"
+                }
+            ],
+            "severity": "error",
+            "type": "courtyards_overlap"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 97.0
+                    },
+                    "uuid": "0aafa636-161f-45b9-8c9a-a5aa6943c156"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW2",
+                    "pos": {
+                        "x": 188.75,
+                        "y": 114.0
+                    },
+                    "uuid": "153689cb-6ac4-45ce-937f-e3c4ab081242"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW3",
+                    "pos": {
+                        "x": 202.25,
+                        "y": 100.5
+                    },
+                    "uuid": "25f01ad0-406a-4a35-ab4f-0df7805e2ed3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Button_Switch_THT'",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 175.25,
+                        "y": 127.5
+                    },
+                    "uuid": "4d8e0133-c700-4542-8a15-ed28f8ffa2ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Connector_PinSocket_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 169.24,
+                        "y": 96.86
+                    },
+                    "uuid": "7e592448-ef34-43ad-a956-97936f799167"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Connector_PinHeader_2.54mm'",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 89.82,
+                        "y": 99.55
+                    },
+                    "uuid": "8a2d4623-0dd7-4439-b716-9faa24099116"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'Capacitor_THT'",
+            "items": [
+                {
+                    "description": "Footprint C2",
+                    "pos": {
+                        "x": 193.5,
+                        "y": 91.0
+                    },
+                    "uuid": "8e126260-6814-4093-98f0-040943cd3ef9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}
