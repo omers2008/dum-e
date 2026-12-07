@@ -26,13 +26,14 @@ the Arduino UNO shape), and its male pin headers plug into the KS5016's UNO head
 | `gen_pcb.py` | Writes `table-remote.kicad_pcb` (parts placed from `layout.py`, nets from the netlist), `table_remote.pretty` and `fp-lib-table` |
 | `route_pcb.py` | Routes every track (grid A* on both layers, standard library only) and has KiCad pour the bottom-layer ground fill |
 | `check_pcb.py` | DRC with schematic parity (all connections routed), every drill hit against `layout.py` and the vias, every pad's net and pin position, then the 1:1 print `exports/table-remote-pcb-1to1.pdf` |
+| `export_fab.py` | Order files: Gerbers and drill files (plated and unplated apart) in `exports/table-remote-fab.zip` |
 | `exports/` | Schematic as PDF, PNG and SVG; KiCad netlist, ERC and DRC reports, drill file, 1:1 board print |
 
 Rebuild after changing `design.py` or `layout.py` (in this order: the board links to the
 schematic's symbol ids, which change on every schematic rebuild). Close KiCad first.
 
 ```bash
-uv run --python 3.12 gen_schematic.py && uv run --python 3.12 check_netlist.py && uv run --python 3.12 gen_pcb.py && uv run --python 3.12 route_pcb.py && uv run --python 3.12 check_pcb.py
+uv run --python 3.12 gen_schematic.py && uv run --python 3.12 check_netlist.py && uv run --python 3.12 gen_pcb.py && uv run --python 3.12 route_pcb.py && uv run --python 3.12 check_pcb.py && uv run --python 3.12 export_fab.py
 ```
 
 Tracks come from `route_pcb.py`: rebuilding overwrites any track drawn by hand in KiCad. `gen_schematic.py` also rewrites
@@ -167,13 +168,19 @@ Paper check of `exports/table-remote-pcb-1to1.pdf` (print at 100%, the board is 
 - [ ] KS5016 pins match the printed names (IO0 at the back of the left row, RXD0 at the front of the right row).
 - [ ] Screen pins: GND at the back; joystick pins Y X B V G left to right.
 - [ ] Buttons, caps and every hole land on the parts.
-- [ ] Tag: pin 1 (GND) top-left with the antenna at the back, checked on the physical tag. The
+- [x] Tag: pin 1 (GND) top-left with the antenna at the back, checked on the physical tag. The
   datasheet drawing does not say which face it shows; a swap reverses the tag's supply.
+  Checked 2026-12-07: the top-left pad beeps to the metal shield can (ground).
 
 Open before ordering:
 
 - [x] **KS hole by pin 32 (SCL):** dropped 2026-12-07. The KS5016's female header ends 2.29 mm
   from its centre, so a standard M3 standoff does not fit, and the head touched pad 32.
+- [x] **Button legs, multimeter, 2026-12-07:** the legs 12.5 mm apart are always joined (each
+  pair is one footprint pad number); legs 5 mm apart, or diagonal, close only when pressed. This
+  matches `SW_PUSH-12mm`, so the board's copper link between the far legs is right.
+- [x] **Tag underside at the pad 16 via, photo, 2026-12-07:** solder mask there (green), no bare
+  copper; the tag's own edge pads reach about 0.7 mm in, the via ring starts 1.2 mm in.
 - [x] **Route the tracks:** done 2026-12-07 by `route_pcb.py`, DRC clean with 0 unconnected.
   Colour view of both layers: `exports/table-remote-routed.pdf`.
 
@@ -187,6 +194,15 @@ Routing rules (`route_pcb.py`, all stricter than KiCad's defaults):
 - Tag pad 16 (3V3) is boxed in by the antenna area, the board edge and the tag body, so it gets
   a fixed short stub to a tented via under the tag, then continues on the bottom layer.
 - Tracks prefer the top layer, so the ground fill on the bottom stays mostly whole.
+
+## Ordering the board
+
+Upload `exports/table-remote-fab.zip` (made by `export_fab.py`; 7 Gerber layers, PTH and NPTH
+drill files, Gerber job file) to any 2-layer board house. Order settings:
+
+- 2 layers, FR-4, 1.6 mm thick, 1 oz copper, 137 x 72 mm (the house reads it from the outline).
+- Any solder mask colour, white silkscreen, HASL finish (lead-free if offered).
+- Minimum quantity (usually 5). No assembly, no stencil: every part is soldered by hand.
 
 ## Must check before the board layout
 
