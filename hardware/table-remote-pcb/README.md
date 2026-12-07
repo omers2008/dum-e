@@ -204,6 +204,17 @@ drill files, Gerber job file) to any 2-layer board house. Order settings:
 - Any solder mask colour, white silkscreen, HASL finish (lead-free if offered).
 - Minimum quantity (usually 5). No assembly, no stencil: every part is soldered by hand.
 
+### Order placed (board v1)
+
+- **Maker:** JLCPCB, ordered and paid 2026-12-07.
+- **Order:** W2026120804041993, PCB item Y2-14348930A (`table-remote-fab_Y2`).
+- **Settings:** 5 pcs (JLCPCB minimum; 2 needed), 2 layers, FR4 TG135, 1.6 mm, green mask,
+  white silkscreen, lead-free HASL, 1 oz, tented vias, 2-day build.
+- **Shipping:** FedEx Express to Israel, quoted 6-9 business days after the build.
+- **Paid:** $27.32 total ($10.27 boards + $17.05 shipping, after a coupon).
+- **Status on 2026-12-07:** paid, file review in progress (10-60 min in business hours).
+  Track it at https://jlcpcb.com/user-center/orders/.
+
 ## Must check before the board layout
 
 These do not change the schematic, only the footprints:
