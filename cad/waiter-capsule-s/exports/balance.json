@@ -1,0 +1,74 @@
+{
+  "empty": {
+    "estimated_mass_g": 1378,
+    "cg_mm": [
+      -0.0,
+      12.5,
+      105.2
+    ],
+    "margin_front_rear_side_mm": [
+      27.5,
+      40.5,
+      80.5
+    ],
+    "tilt_front_rear_side_deg": [
+      14.7,
+      21.0,
+      37.4
+    ]
+  },
+  "small_cup_and_plate": {
+    "estimated_mass_g": 1658,
+    "cg_mm": [
+      -1.5,
+      7.2,
+      126.3
+    ],
+    "margin_front_rear_side_mm": [
+      32.8,
+      35.2,
+      79.0
+    ],
+    "tilt_front_rear_side_deg": [
+      14.5,
+      15.6,
+      32.0
+    ]
+  },
+  "legacy_payload_on_center": {
+    "estimated_mass_g": 2028,
+    "cg_mm": [
+      -0.0,
+      5.9,
+      148.0
+    ],
+    "margin_front_rear_side_mm": [
+      34.1,
+      33.9,
+      80.5
+    ],
+    "tilt_front_rear_side_deg": [
+      13.0,
+      12.9,
+      28.5
+    ]
+  },
+  "rear_load_stress_case": {
+    "estimated_mass_g": 2028,
+    "cg_mm": [
+      -0.0,
+      -13.3,
+      148.0
+    ],
+    "margin_front_rear_side_mm": [
+      53.3,
+      14.7,
+      80.5
+    ],
+    "tilt_front_rear_side_deg": [
+      19.8,
+      5.7,
+      28.5
+    ]
+  }
+}

@@ -1,0 +1,1026 @@
+{
+  "passed": 246,
+  "count": 246,
+  "checks": {
+    "print/body.stl volume": {
+      "result": 91382.3,
+      "pass": true
+    },
+    "body bed": {
+      "result": [
+        80.0,
+        107.8,
+        72.0
+      ],
+      "pass": true
+    },
+    "print/turntable.stl volume": {
+      "result": 27031.13,
+      "pass": true
+    },
+    "turntable bed": {
+      "result": [
+        77.0,
+        76.98,
+        38.1
+      ],
+      "pass": true
+    },
+    "print/drawer_lower.stl volume": {
+      "result": 12106.59,
+      "pass": true
+    },
+    "drawer_lower bed": {
+      "result": [
+        73.2,
+        59.7,
+        12.5
+      ],
+      "pass": true
+    },
+    "print/door.stl volume": {
+      "result": 14394.6,
+      "pass": true
+    },
+    "door bed": {
+      "result": [
+        73.4,
+        67.9,
+        3.0
+      ],
+      "pass": true
+    },
+    "print/drive.stl volume": {
+      "result": 32202.04,
+      "pass": true
+    },
+    "drive bed": {
+      "result": [
+        77.0,
+        76.98,
+        32.0
+      ],
+      "pass": true
+    },
+    "print/platter.stl volume": {
+      "result": 141880.34,
+      "pass": true
+    },
+    "platter bed": {
+      "result": [
+        180.0,
+        209.0,
+        31.0
+      ],
+      "pass": true
+    },
+    "print/visor.stl volume": {
+      "result": 26073.98,
+      "pass": true
+    },
+    "visor bed": {
+      "result": [
+        77.0,
+        76.98,
+        35.7
+      ],
+      "pass": true
+    },
+    "print/drawer_upper.stl volume": {
+      "result": 12106.59,
+      "pass": true
+    },
+    "drawer_upper bed": {
+      "result": [
+        73.2,
+        59.7,
+        12.5
+      ],
+      "pass": true
+    },
+    "print/crown.stl volume": {
+      "result": 114271.56,
+      "pass": true
+    },
+    "crown bed": {
+      "result": [
+        129.98,
+        160.9,
+        40.0
+      ],
+      "pass": true
+    },
+    "assembly/plug.stl volume": {
+      "result": 184.8,
+      "pass": true
+    },
+    "assembly/body.stl volume": {
+      "result": 91382.3,
+      "pass": true
+    },
+    "assembly/turntable.stl volume": {
+      "result": 27031.13,
+      "pass": true
+    },
+    "assembly/lidar.stl volume": {
+      "result": 106813.5,
+      "pass": true
+    },
+    "assembly/anchor_shield.stl volume": {
+      "result": 1850.41,
+      "pass": true
+    },
+    "assembly/anchor_connector.stl volume": {
+      "result": 129.81,
+      "pass": true
+    },
+    "assembly/drawer_lower.stl volume": {
+      "result": 12106.59,
+      "pass": true
+    },
+    "assembly/servo.stl volume": {
+      "result": 7132.66,
+      "pass": true
+    },
+    "assembly/door.stl volume": {
+      "result": 14394.6,
+      "pass": true
+    },
+    "assembly/drive.stl volume": {
+      "result": 32202.04,
+      "pass": true
+    },
+    "assembly/platter.stl volume": {
+      "result": 141880.34,
+      "pass": true
+    },
+    "assembly/visor.stl volume": {
+      "result": 26073.98,
+      "pass": true
+    },
+    "assembly/drawer_upper.stl volume": {
+      "result": 12106.59,
+      "pass": true
+    },
+    "assembly/antenna_patches.stl volume": {
+      "result": 16.69,
+      "pass": true
+    },
+    "assembly/acrylic.stl volume": {
+      "result": 29216.25,
+      "pass": true
+    },
+    "assembly/crown.stl volume": {
+      "result": 114271.56,
+      "pass": true
+    },
+    "assembly/horn.stl volume": {
+      "result": 253.29,
+      "pass": true
+    },
+    "assembly/anchor_pcb.stl volume": {
+      "result": 1861.96,
+      "pass": true
+    },
+    "plug / body mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / turntable mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / lidar mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / anchor_shield mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / anchor_connector mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / drawer_lower mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "plug / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / turntable mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / lidar mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / anchor_shield mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / anchor_connector mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / drawer_lower mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / lidar mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / anchor_shield mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / anchor_connector mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / drawer_lower mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "turntable / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / anchor_shield mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / anchor_connector mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / drawer_lower mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "lidar / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / anchor_connector mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / drawer_lower mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_shield / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / drawer_lower mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_connector / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / servo mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / door mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "servo / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / drive mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "door / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / platter mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / visor mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "platter / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "visor / drawer_upper mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "visor / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "visor / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "visor / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "visor / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "visor / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper / antenna_patches mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "antenna_patches / acrylic mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "antenna_patches / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "antenna_patches / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "antenna_patches / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic / crown mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "crown / horn mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "crown / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "horn / anchor_pcb mm3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "anchor_pcb enclosed radius mm": {
+      "result": 24.48,
+      "pass": true
+    },
+    "anchor_shield enclosed radius mm": {
+      "result": 20.975,
+      "pass": true
+    },
+    "anchor_connector enclosed radius mm": {
+      "result": 23.548,
+      "pass": true
+    },
+    "antenna_patches enclosed radius mm": {
+      "result": 19.321,
+      "pass": true
+    },
+    "plug enclosed radius mm": {
+      "result": 29.741,
+      "pass": true
+    },
+    "360 envelope / drawer_upper": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / servo": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / door": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / drive": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / body": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / platter": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / lidar": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / crown": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / drawer_lower": {
+      "result": 0.0,
+      "pass": true
+    },
+    "360 envelope / acrylic": {
+      "result": 0.0,
+      "pass": true
+    },
+    "hub sweep vs servo": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper travel / body": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper travel / crown": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_upper travel / drive": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower travel / body": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower travel / crown": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drawer_lower travel / drive": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body M3 shank P1": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body M3 shank P2": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body M3 shank P5": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body M3 shank P6": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body M3 shank B3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "body M3 shank B6": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive M3 shank B3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "drive M3 shank B6": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank P1": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank P2": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank P5": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank P6": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank P7": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank P8": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank B3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "acrylic M3 shank B6": {
+      "result": 0.0,
+      "pass": true
+    },
+    "B3 driver access": {
+      "result": 0.0,
+      "pass": true
+    },
+    "B6 driver access": {
+      "result": 0.0,
+      "pass": true
+    },
+    "tray M3 0": {
+      "result": 0.0,
+      "pass": true
+    },
+    "tray M3 1": {
+      "result": 0.0,
+      "pass": true
+    },
+    "tray M3 2": {
+      "result": 0.0,
+      "pass": true
+    },
+    "tray M3 3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod M2.5 0": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod tool 0": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod M2.5 1": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod tool 1": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod M2.5 2": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod tool 2": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod M2.5 3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "pod tool 3": {
+      "result": 0.0,
+      "pass": true
+    },
+    "horn driver before PCB": {
+      "result": 0.0,
+      "pass": true
+    },
+    "guide axial bore": {
+      "result": 0.0,
+      "pass": true
+    },
+    "cover M2 -23": {
+      "result": 0.0,
+      "pass": true
+    },
+    "cover M2 23": {
+      "result": 0.0,
+      "pass": true
+    },
+    "tray below tilted scan mm": {
+      "result": 10.09,
+      "pass": true
+    }
+  }
+}

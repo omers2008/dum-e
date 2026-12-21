@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>DUM-E / Capsule S • 1:1 serving mat template</title>
+<rect width="210" height="297" fill="white"/>
+<g fill="#172831" font-family="Arial,sans-serif">
+<text x="15" y="16" font-size="6" font-weight="bold">DUM-E   /   CAPSULE S</text>
+<text x="15" y="24" font-size="3.6">Serving mat   •   A4 at 100%   •   All dimensions in mm</text>
+<g transform="translate(105 146)" stroke-width=".32" fill="none">
+<circle r="90" stroke="#a2acb0"/><circle r="87.5" stroke="#a2acb0"/>
+<rect x="-29" y="-119" width="58" height="58" rx="8" stroke="#a2acb0" fill="#edf0f1"/>
+<circle cy="-90" r="25" stroke="#a2acb0"/>
+<text x="0" y="-88" fill="#34474f" text-anchor="middle" font-size="4">C1 / FRONT</text>
+<circle r="60.35" stroke="#152532" stroke-width=".52"/>
+<g stroke="#70918a" stroke-dasharray="2 1">
+<circle cx="-29" cy="-10" r="34"/><circle cx="-29" cy="-10" r="21"/>
+<circle cx="30" cy="22" r="21.4"/><circle cx="30" cy="22" r="30"/>
+</g>
+<path d="M -4 0 H 4 M 0 -4 V 4" stroke="#ef6824"/>
+<g fill="#25464a" text-anchor="middle" font-size="3.7">
+<text x="-29" y="-9">PLATE Ø68</text><text x="30" y="23">CUP Ø60</text>
+<text y="70">REAR</text>
+</g></g>
+<text x="15" y="248" font-weight="bold" font-size="4.4">Cut only the solid black circle   /   Ø120.7</text>
+<text x="15" y="256" font-size="3.6">Use a removable non-slip sheet about 1.4 mm thick. Center it on the tray.</text>
+<text x="15" y="262" font-size="3.6">Dashed outlines show example placement. Keep the heavier items near the center.</text>
+<path d="M15 274v6 M15 277h50 M65 274v6" stroke="#172831" stroke-width=".42"/>
+<text x="70" y="278" font-size="3.6">Verify 50 mm before cutting. Disable auto-scaling.</text></g></svg>

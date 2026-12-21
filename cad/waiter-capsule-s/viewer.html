@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUM-E · Capsule S</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:radial-gradient(ellipse at 50% 40%,#fff,#e3e7e9);font:15px Arial,sans-serif;color:#243444;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;touch-action:none}header,footer,nav,#status{position:fixed;z-index:1}header{left:28px;top:26px;direction:ltr;font:700 22px Arial;letter-spacing:-.5px}header span{display:block;color:#5a6670;font:600 11px monospace;letter-spacing:2px;margin-top:5px}header b{color:#ea631b}nav,footer{display:flex;gap:5px;padding:6px;border-radius:18px;background:#fcfcfce8;box-shadow:0 6px 28px #1c283615;border:1px solid #fff}
+nav{right:24px;top:24px}button{border:0;cursor:pointer;background:transparent;color:inherit;font:600 14px Arial;padding:11px 16px;border-radius:12px}button:hover{background:#eaeff1}button[aria-pressed=true]{background:#202c35;color:white}
+footer{bottom:24px;left:50%;transform:translateX(-50%);align-items:center;gap:14px;white-space:nowrap;padding:8px 14px;font-size:14px}
+input{width:min(240px,30vw);accent-color:#ea631b;direction:ltr}output{direction:ltr;width:39px;font:bold 15px monospace}#status{top:45%;width:100%;text-align:center}
+small{position:fixed;bottom:93px;left:0;right:0;text-align:center;color:#425466;pointer-events:none;background:#ffffffde;padding:4px 12px;width:fit-content;margin:auto;border-radius:12px;max-width:95vw;;font-size:13px;z-index:1}
+@media(max-width:780px){header{font-size:18px;left:16px;top:12px}header span{display:inline;padding-left:9px}nav{right:50%;transform:translateX(50%);top:47px;white-space:nowrap}button{font-size:13px;padding:10px}footer{bottom:12px;gap:5px;font-size:13px;padding:5px}small{bottom:75px;padding:4px 10px}input{width:27vw}}
+</style></head>
+<body>
+<header>DUM<b>·</b>E <span>CAPSULE S &nbsp;/&nbsp; 01</span></header>
+<nav aria-label="מצבי תצוגה"><button data-view="full" aria-pressed="true">הגשה</button><button data-view="head">אנקור</button><button data-view="parts">פירוק</button><button data-view="rear">מגירות</button><button data-view="base">שלדה</button></nav>
+<div id="status">טוען את המודל…</div><small id="note"></small>
+<footer><label for="yaw">סיבוב האנקור</label><input type="range" id="yaw" min="-90" max="90" value="0"><output id="deg">0°</output><button id="play" aria-pressed="false">סריקה</button><button id="reset">איפוס</button></footer>
+<!-- %%LICENSE%% -->
+<script type="module">
+const $=s=>document.querySelector(s);
+async function unpack(text){
+ const b=Uint8Array.from(atob(text),c=>c.charCodeAt(0));
+ return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip")));
+}
+function moduleURL(text){return URL.createObjectURL(new Blob([text],{type:'text/javascript'}))}
+try{
+const lib=moduleURL(await (await unpack("%%LIB%%")).text());
+const T=await import(lib);
+const {OrbitControls}=await import(moduleURL((await (await unpack("%%CONTROL%%")).text()).replace("from 'three'","from '"+lib+"'")));
+const bin=new Int16Array(await (await unpack("%%DATA%%")).arrayBuffer()), manifest=%%MANIFEST%%, spec=%%MATERIALS%%;
+const scene=new T.Scene(), camera=new T.PerspectiveCamera(32,1,1,5500);
+camera.up.set(0,0,1);
+const r=new T.WebGLRenderer({alpha:true,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const controls=new OrbitControls(camera,r.domElement);
+controls.minDistance=48;controls.maxDistance=1800;
+const hemi=new T.HemisphereLight(0xffffff,0xb4bfd0,1.9);hemi.position.set(0,0,500);scene.add(hemi);
+function sun(x,y,z,color,intensity,shadow){
+ const l=new T.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);
+ if(shadow){l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-270,right:270,top:360,bottom:-280,near:5,far:1600});l.shadow.normalBias=.46;l.shadow.bias=-.00008;l.shadow.camera.updateProjectionMatrix()}
+}
+sun(-290,450,770,0xfff2df,2.05,true);sun(400,-190,300,0xdaedff,1.7);sun(160,300,80,0xffffff,.47);
+const floor=new T.Mesh(new T.PlaneGeometry(3000,3000),new T.ShadowMaterial({opacity:.085}));floor.position.z=-88.88;floor.receiveShadow=true;scene.add(floor);
+const groups={};let offset=0;
+for(const [key,mat,n] of manifest){
+ let g=groups[key];
+ if(!g){g=groups[key]=new T.Group();scene.add(g)}
+ const spin=['spin','visor'].includes(key);
+ const xyz=new Float32Array(3*n),norm=new Float32Array(3*n);
+ for(let i=0;i<3*n;i+=3){
+    xyz[i]=bin[offset++]/100;xyz[i+1]=bin[offset++]/100-(spin?56.5:0);xyz[i+2]=bin[offset++]/100;
+    for(let k=0;k<3;k++)norm[i+k]=bin[offset++]/32767;
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.BufferAttribute(xyz,3));geo.setAttribute('normal',new T.BufferAttribute(norm,3));
+ const [color,roughness,metalness]=spec[mat],clear=mat==='acrylic';
+ const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:'#'+color,roughness,metalness:metalness*.73,transparent:clear,opacity:clear?.42:1,depthWrite:!clear,side:T.DoubleSide}));
+ mesh.castShadow=!clear;mesh.receiveShadow=true;g.add(mesh);
+}
+let mode='full',sweep=false,phase=0,prev=0,refresh=true;
+const views={
+ full:[[345,596,366],[0,4,47],'גררו לסיבוב • גלגלו לקירוב • מידות השלדה משוערות'],
+ head:[[80,254,102],[0,56,40],'הסרוו, פלטת הסיבוב ולוח האנקור כשהמעטפת מוסרת'],
+ parts:[[400,752,376],[0,6,140],'מבט מפורק לאורך הציר • הכבל מוצג להמחשה'],
+ rear:[[-380,-564,280],[0,-16,43],'גישה מאחור לשתי מגירות האלקטרוניקה'],
+ base:[[266,354,197],[0,5,-44],'Keyestudio KS0071 • שחזור לפי צילומים ומידות הפלטה']
+};
+function angle(value){
+ $('#yaw').value=value;$('#deg').textContent=value+'°';
+ groups.spin.rotation.z=groups.visor.rotation.z=value*Math.PI/180;refresh=true;
+}
+function stop(){sweep=false;$('#play').setAttribute('aria-pressed','false');$('#play').textContent='סריקה'}
+function fit(){
+ camera.aspect=innerWidth/innerHeight;camera.zoom=Math.min(.953,camera.aspect*1.19)*Math.min(1,innerHeight/735)*(mode==="parts"?.81:1);
+ if(innerWidth<780)camera.zoom*=.92; if(innerHeight<540)camera.zoom=Math.max(.39,camera.zoom);
+ camera.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);refresh=true;
+}
+function view(id){
+ mode=id;stop();angle(0);
+ const [eye,point,caption]=views[id];
+ for(const [key,g] of Object.entries(groups)){
+   g.position.set(0,['spin','visor'].includes(key)?56.5:0,0);g.visible=true;
+   if(id==='head')g.visible=['servo','spin'].includes(key);
+   if(id==='base')g.visible=key==='chassis';
+   if(id==='rear') {g.visible=!['door','service'].includes(key);g.position.y-=key==='upper'?61:key==='lower'?41:0}
+   if(id==='parts'){g.visible=key!=='service';g.position.z=({spin:43,visor:94,crown:157,tray:192})[key]||0}
+ }
+ $('footer').style.display=['base','rear'].includes(id)?'none':'flex';
+ $('#note').textContent=caption;
+ camera.position.fromArray(eye);controls.target.fromArray(point);controls.update();fit();
+ for(const b of document.querySelectorAll('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===id));
+}
+$('#yaw').oninput=e=>{stop();angle(+e.target.value)};
+$('#play').onclick=()=>{if(sweep){stop();return}phase=Math.asin(+$('#yaw').value/90);sweep=true;$('#play').textContent='עצירה';$('#play').setAttribute('aria-pressed','true')};
+$('#reset').onclick=()=>view(mode);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+controls.addEventListener('change',()=>refresh=true);
+window.addEventListener('resize',fit);view('full');$('#status').remove();
+function frame(t){
+ if(sweep){phase+=Math.min(100,t-prev)*.00085;angle(Math.round(90*Math.sin(phase)))}
+ prev=t;if(refresh){r.render(scene,camera);refresh=false}requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+}catch(error){if($('#status'))$('#status').textContent='טעינת התצוגה נכשלה. יש לפתוח את הקובץ בדפדפן עדכני עם WebGL.';console.error(error)}
+</script></body></html>
